@@ -32,6 +32,8 @@ The service must detect and replace at least these categories. The label is also
 - IBAN: European IBAN formats, with or without spaces.
 - SSN: national identification numbers, for example formatted with dots and dashes.
 
+The placeholder label for EMAIL_ADDRESS is EMAIL. PHONE_NUMBER keeps its full label; it is not shortened to PHONE.
+
 ## 5. Detection approach
 Detection is hybrid, because the entity types differ in nature.
 
@@ -42,6 +44,9 @@ Names, organizations and locations come from a spaCy language model wrapped as a
 Job titles and universities have no good ready-made model, so they are detected from data files of known titles and institutions, matched case-insensitively on word boundaries, plus context patterns such as a title followed by the word at and an organization, or the phrase University of followed by a name. Confidence is higher when the context pattern matches. This is a known limitation: unseen titles will be missed.
 
 Presidio provides the recognizer framework and the analysis step only. Replacement is implemented in our own code so we control numbering, consistency and positions.
+
+### Customer-name allowlist
+Maintain an explicit allowlist of the customer's own organization names and approved aliases, including Aurelius Support Services. Exact, case-insensitive matches from this list are not anonymized as ORG. The allowlist applies only to the customer's names, not to individuals or third parties.
 
 ## 6. Overlaps, conflicts and the error trade-off
 Different detectors can mark overlapping text or give different labels to the same text. A single deterministic function resolves all of this, in this order:
@@ -68,7 +73,7 @@ If subject and sender are provided, they go through the same pipeline. A timesta
 ## 9. API contract
 POST /anonymize accepts a JSON body with a required text field and optional subject, sender, timestamp and options. Options include switching on cross-email pseudonymization and including original values in the entity list.
 
-The response contains the anonymized text, anonymized metadata when provided, a list of entities, the configuration version and a request id. Each entity has its type, replacement token, start and end positions in the original text, a confidence score and, only when requested and allowed in the PoC, the original value.
+The response contains the anonymized text, anonymized metadata when provided, a list of entities, the configuration version and a request id. Each entity has an `entity_type`, `replacement`, `start`, `end`, and `confidence` field, plus `original_value` only when requested and allowed in the PoC.
 
 GET /health returns the service status and the loaded model and configuration versions.
 
@@ -109,7 +114,7 @@ SSN: 82.05.30-025.56
 
 Expected output style:
 Hello, I'm PERSON_1, JOB_1 at ORG_1.
-Email: EMAIL_1, Phone: PHONE_1
+Email: EMAIL_1, Phone: PHONE_NUMBER_1
 Address: LOCATION_1
 Website: URL_1
 Studied at UNIVERSITY_1
