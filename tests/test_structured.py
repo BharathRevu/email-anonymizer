@@ -1,0 +1,1 @@
+"""Test structured entity detection."""

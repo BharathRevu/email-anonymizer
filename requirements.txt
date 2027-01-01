@@ -1,0 +1,8 @@
+# Application dependencies
+presidio-analyzer==2.2.366
+spacy==3.8.21
+phonenumbers==9.0.46
+fastapi==0.169.1
+uvicorn==0.58.0
+pydantic==2.14.4
+streamlit==1.69.0
