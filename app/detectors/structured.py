@@ -1,46 +1,180 @@
 """Detect structured entities including emails, URLs, identifiers, amounts, and dates."""
 
-import re
+from presidio_analyzer import Pattern, PatternRecognizer
 
+from app.detectors.phone import detect_phone_numbers
 from app.schemas import Entity
 
 
-def _make(text: str, entity_type: str, match: re.Match[str], confidence: float = 0.95) -> Entity:
-    return Entity(
-        entity_type=entity_type,
-        replacement="",
-        start=match.start(),
-        end=match.end(),
-        confidence=confidence,
-        original_value=match.group(0),
+# Match common local-part punctuation and a dot-separated email domain.
+EMAIL_RECOGNIZER = PatternRecognizer(
+    supported_entity="EMAIL",
+    patterns=[
+        Pattern(
+            name="email_address",
+            regex=r"(?<![\w])[\w.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?",
+            score=0.98,
+        )
+    ],
+)
+
+# Match links with optional schemes and paths, including bare domains but not email domains.
+URL_RECOGNIZER = PatternRecognizer(
+    supported_entity="URL",
+    patterns=[
+        Pattern(
+            name="url",
+            regex=r"(?<![\w@.-])(?:https?://)?(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![\w.-])(?:[/?#][^\s<>()[\]]*)?",
+            score=0.98,
+        )
+    ],
+)
+
+# Match Belgian national numbers in their dotted-and-dashed format.
+SSN_RECOGNIZER = PatternRecognizer(
+    supported_entity="SSN",
+    patterns=[
+        Pattern(
+            name="ssn",
+            regex=r"\b\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}\b",
+            score=0.97,
+        )
+    ],
+)
+
+# Match grouped or decimal amounts only when a currency symbol or code is present.
+AMOUNT_RECOGNIZER = PatternRecognizer(
+    supported_entity="AMOUNT",
+    patterns=[
+        Pattern(
+            name="amount",
+            regex=r"(?<![\w])(?:€\s*(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)|(?:EUR|USD|CHF|GBP)\s+(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)|(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(?:€|\b(?:EUR|USD|CHF|GBP)\b|\beuros?\b))(?![\w])",
+            score=0.94,
+        )
+    ],
+)
+
+# Match numeric dates, named January dates, and ISO timestamps with fractional seconds.
+DATE_TIME_RECOGNIZER = PatternRecognizer(
+    supported_entity="DATE_TIME",
+    patterns=[
+        Pattern(
+            name="date_time",
+            regex=r"\b(?:\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?|\d{1,2}/\d{1,2}/\d{4}(?:[ T]\d{2}:\d{2})?|\d{1,2}-\d{1,2}-\d{4}(?:[ T]\d{2}:\d{2})?|\d{1,2} Jan(?:uary)? \d{4}(?:[ T]\d{2}:\d{2})?|Jan(?:uary)? \d{1,2}, \d{4}|\d{4}/\d{2}/\d{2})\b",
+            score=0.94,
+        )
+    ],
+)
+
+# Match 15-34 character IBANs in four-character groups; checksum validation stays separate.
+IBAN_RECOGNIZER = PatternRecognizer(
+    supported_entity="IBAN",
+    patterns=[
+        Pattern(
+            name="iban",
+            regex=r"\b[A-Z]{2}\d{2}(?:(?: ?[A-Z0-9]{4}){2} ?[A-Z0-9]{3,4}|(?: ?[A-Z0-9]{4}){3,6} ?[A-Z0-9]{1,4}|(?: ?[A-Z0-9]{4}){7} ?[A-Z0-9]{1,2})\b",
+            score=0.97,
+        )
+    ],
+)
+
+
+def _has_valid_iban_checksum(value: str) -> bool:
+    normalized = "".join(value.split()).upper()
+    rearranged = normalized[4:] + normalized[:4]
+    digits = "".join(
+        str(ord(character) - ord("A") + 10) if character.isalpha() else character
+        for character in rearranged
     )
+    return int(digits) % 97 == 1
 
 
 def detect_structured_entities(text: str) -> list[Entity]:
     """Detect structured values with conservative regular expressions."""
-    entities: list[Entity] = []
+    entities = [
+        Entity(
+            entity_type="EMAIL_ADDRESS",
+            replacement="",
+            start=result.start,
+            end=result.end,
+            confidence=result.score,
+            original_value=text[result.start : result.end],
+        )
+        for result in EMAIL_RECOGNIZER.analyze(text, entities=["EMAIL"])
+    ]
+    for result in IBAN_RECOGNIZER.analyze(text, entities=["IBAN"]):
+        original_value = text[result.start : result.end]
+        score = min(result.score + 0.02, 1.0) if _has_valid_iban_checksum(original_value) else result.score
+        entities.append(
+            Entity(
+                entity_type="IBAN",
+                replacement="",
+                start=result.start,
+                end=result.end,
+                confidence=score,
+                original_value=original_value,
+            )
+        )
+    for result in URL_RECOGNIZER.analyze(text, entities=["URL"]):
+        original_value = text[result.start : result.end]
+        trimmed = original_value.rstrip(".,")
+        entities.append(
+            Entity(
+                entity_type="URL",
+                replacement="",
+                start=result.start,
+                end=result.start + len(trimmed),
+                confidence=result.score,
+                original_value=trimmed,
+            )
+        )
+    for result in SSN_RECOGNIZER.analyze(text, entities=["SSN"]):
+        original_value = text[result.start : result.end]
+        entities.append(
+            Entity(
+                entity_type="SSN",
+                replacement="",
+                start=result.start,
+                end=result.end,
+                confidence=result.score,
+                original_value=original_value,
+            )
+        )
+    for result in AMOUNT_RECOGNIZER.analyze(text, entities=["AMOUNT"]):
+        original_value = text[result.start : result.end]
+        entities.append(
+            Entity(
+                entity_type="AMOUNT",
+                replacement="",
+                start=result.start,
+                end=result.end,
+                confidence=result.score,
+                original_value=original_value,
+            )
+        )
+    for result in DATE_TIME_RECOGNIZER.analyze(text, entities=["DATE_TIME"]):
+        original_value = text[result.start : result.end]
+        entities.append(
+            Entity(
+                entity_type="DATE_TIME",
+                replacement="",
+                start=result.start,
+                end=result.end,
+                confidence=result.score,
+                original_value=original_value,
+            )
+        )
 
-    patterns = (
-        ("EMAIL_ADDRESS", r"(?<![\w])[\w.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?", 0.98),
-        ("URL", r"(?:https?://|www\.)[^\s<>()[\]]+", 0.98),
-        ("IBAN", r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}\b", 0.97),
-        ("SSN", r"\b\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}\b", 0.97),
-        ("PHONE_NUMBER", r"(?:\+\d{1,3}(?:[ ()/-]*\d){6,14}|0032(?:[ ()/-]*\d){6,12}|(?:0\d{1,2}|0471)(?:[ /.-]*\d){6,10})", 0.95),
-        ("DATE_TIME", r"\b(?:\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?|\d{2}/\d{2}/\d{4}(?:[ T]\d{2}:\d{2})?|\d{2}-\d{2}-\d{4}(?:[ T]\d{2}:\d{2})?|\d{1,2} Jan(?:uary)? \d{4}(?:[ T]\d{2}:\d{2})?|Jan(?:uary)? \d{1,2}, \d{4}|23 Jan 2026(?:[ T]\d{2}:\d{2})?|2026/\d{2}/\d{2})\b", 0.94),
-        ("AMOUNT", r"(?:USD\s+\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|CHF\s+\d{1,3}(?:[' ]\d{3})*(?:\.\d{1,2})?|€\s*\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|€\s*\d{1,4}(?:,\d{1,2})?|\d{1,3}(?:[.\s]\d{3})*,\d{1,2}\s*(?:€|EUR)|\d{1,4}(?:[.,]\d{1,2})?\s*(?:€|EUR))", 0.94),
+    entities.extend(
+        Entity(
+            entity_type=detection.entity_type,
+            replacement="",
+            start=detection.start,
+            end=detection.end,
+            confidence=detection.score,
+            original_value=text[detection.start : detection.end],
+        )
+        for detection in detect_phone_numbers(text)
     )
-
-    for entity_type, pattern, confidence in patterns:
-        for match in re.finditer(pattern, text, re.IGNORECASE):
-            entity = _make(text, entity_type, match, confidence)
-            if entity_type == "URL" and entity.original_value:
-                trimmed = entity.original_value.rstrip(".,")
-                entity = entity.model_copy(
-                    update={
-                        "end": entity.start + len(trimmed),
-                        "original_value": trimmed,
-                    }
-                )
-            entities.append(entity)
 
     return sorted(entities, key=lambda entity: (entity.start, entity.end))
