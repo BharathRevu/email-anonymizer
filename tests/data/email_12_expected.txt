@@ -1,0 +1,8 @@
+Listen, ORG_1.
+
+I know your analyst is called PERSON_1 and she works as a JOB_1 at ORG_2.
+Her personal email is EMAIL_1 and she lives near LOCATION_1.
+
+Pay AMOUNT_1 today or I'll publish her details on URL_1.
+
+- The Watcher

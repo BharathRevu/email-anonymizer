@@ -1,0 +1,21 @@
+Subject: Re: Access request for research portal
+From: support@aurelius-support.eu
+Timestamp: 2026-01-11T21:17:00+01:00
+
+Good evening,
+
+Could you grant access to the Research Portal for Prof. Sarah Nguyen and her assistant Kevin Miller?
+They are collaborating with ETH Zurich and Oxford University on a study.
+
+Please add:
+- sarah.nguyen@ethz.ch
+- kevin.miller@oxford.ac.uk
+
+Their office number is +41 44 632 11 11.
+Billing contact is ETH Zurich, Rämistrasse 101, 8092 Zürich.
+The purchase order is for CHF 3'200.00 and should be active from 11 Jan 2026 22:00.
+
+More info: research.ethz.ch/portal
+
+Thanks,
+Aurelius Support

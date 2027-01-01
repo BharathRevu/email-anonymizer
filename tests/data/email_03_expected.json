@@ -1,0 +1,82 @@
+{
+  "anonymized_text": "Forwarding the message below to abuse monitoring.\n\n-----Original Message-----\nFrom: EMAIL_1\nSent: DATE_TIME_1\nTo: EMAIL_2\nSubject: You will regret this\n\nHey PERSON_1,\n\nYou think you're smart? I'll find you at LOCATION_1.\nPay me AMOUNT_1 by DATE_TIME_2 or I'll come to your office at ORG_1.\n\nTrack me if you can: URL_1\nCall me: PHONE_NUMBER_1\n\nPERSON_2",
+  "entities": [
+    {
+      "entity_type": "EMAIL",
+      "original": "tom.vandamme@evilmail.ru",
+      "replacement": "EMAIL_1",
+      "start": 84,
+      "end": 108
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "2026-01-21 07:12",
+      "replacement": "DATE_TIME_1",
+      "start": 115,
+      "end": 131
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "support@aurelius-support.eu",
+      "replacement": "EMAIL_2",
+      "start": 136,
+      "end": 163
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Sara Peters",
+      "replacement": "PERSON_1",
+      "start": 199,
+      "end": 210
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Blarenberglaan 3b, 2800 Mechelen",
+      "replacement": "LOCATION_1",
+      "start": 254,
+      "end": 286
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "€1,000",
+      "replacement": "AMOUNT_1",
+      "start": 295,
+      "end": 301
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "2026-01-22 23:59",
+      "replacement": "DATE_TIME_2",
+      "start": 305,
+      "end": 321
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Aurelius Support Services NV",
+      "replacement": "ORG_1",
+      "start": 353,
+      "end": 381
+    },
+    {
+      "entity_type": "URL",
+      "original": "http://evilmail.ru/payme",
+      "replacement": "URL_1",
+      "start": 405,
+      "end": 429
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+7 916 555-44-33",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 439,
+      "end": 455
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Tom Vandamme",
+      "replacement": "PERSON_2",
+      "start": 457,
+      "end": 469
+    }
+  ]
+}

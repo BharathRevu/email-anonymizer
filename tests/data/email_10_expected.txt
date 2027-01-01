@@ -1,0 +1,12 @@
+Hi Aurelius,
+
+As discussed with PERSON_1, we will update the clause for the ORG_1 contract.
+Note: 'ORG_1' refers to UNIVERSITY_1 in section 3, but to ORG_2 in section 5.
+
+Please send the signed PDF to EMAIL_1 by DATE_TIME_1.
+
+Thanks,
+PERSON_2
+JOB_1
+ORG_3
+URL_1

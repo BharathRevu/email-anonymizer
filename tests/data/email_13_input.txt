@@ -1,0 +1,14 @@
+Subject: Follow-up: training certificate
+From: pierre.martin@acme.fr
+Timestamp: 2026-01-12T15:10:00+01:00
+
+Hello,
+
+Could you re-send my training certificate? I attended the session on 2025-12-03 09:00 in Paris.
+My employer is ACME France SAS. My manager, Claire Dubois (HR Manager), asked me to provide it.
+
+You can call me at +33 6 12 34 56 78.
+
+Thanks,
+Pierre Martin
+https://acme.fr

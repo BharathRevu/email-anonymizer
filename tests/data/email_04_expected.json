@@ -1,0 +1,54 @@
+{
+  "anonymized_text": "Dear team,\n\nI'm applying for the JOB_1 position at ORG_1. I studied at UNIVERSITY_1 and did a summer course at UNIVERSITY_2.\nCan you confirm whether my personal data will be deleted after the recruitment process?\n\nYou can reach me at EMAIL_1 or PHONE_NUMBER_1.\nBest regards,\nPERSON_1",
+  "entities": [
+    {
+      "entity_type": "JOB",
+      "original": "Data Scientist",
+      "replacement": "JOB_1",
+      "start": 33,
+      "end": 47
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Aurelius",
+      "replacement": "ORG_1",
+      "start": 60,
+      "end": 68
+    },
+    {
+      "entity_type": "UNIVERSITY",
+      "original": "University of Warsaw",
+      "replacement": "UNIVERSITY_1",
+      "start": 83,
+      "end": 103
+    },
+    {
+      "entity_type": "UNIVERSITY",
+      "original": "MIT",
+      "replacement": "UNIVERSITY_2",
+      "start": 131,
+      "end": 134
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "lina.kowalska@uniwarsaw.pl",
+      "replacement": "EMAIL_1",
+      "start": 245,
+      "end": 271
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+48 600 321 987",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 275,
+      "end": 290
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Lina Kowalska",
+      "replacement": "PERSON_1",
+      "start": 306,
+      "end": 319
+    }
+  ]
+}

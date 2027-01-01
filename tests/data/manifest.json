@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "email_01",
+    "input": {
+      "subject": "Re: Invoice dispute – urgent",
+      "from": "marie.van-den-broeck@contoso-logistics.eu",
+      "timestamp": "2026-01-19T09:14:00+01:00",
+      "body": "Hello Aurelius Support,\n\nMy name is Marie Van den Broeck. I am Operations Manager at Contoso Logistics.\nWe received an invoice of €5.249,99 dated 17/01/2026 for shipment ID 8831, but it doesn't match our contract.\n\nPlease call me at +32 475 12 34 56 or email me back at marie.van-den-broeck@contoso-logistics.eu.\nOur address is Italiëlei 124, 2000 Antwerpen, Belgium.\n\nRegards,\nMarie Van den Broeck\nOperations Manager\nContoso Logistics\nhttps://contoso-logistics.eu"
+    },
+    "expected": {
+      "anonymized_text": "Hello Aurelius Support,\n\nMy name is PERSON_1. I am JOB_1 at ORG_1.\nWe received an invoice of AMOUNT_1 dated DATE_TIME_1 for shipment ID 8831, but it doesn't match our contract.\n\nPlease call me at PHONE_NUMBER_1 or email me back at EMAIL_1.\nOur address is LOCATION_1.\n\nRegards,\nPERSON_1\nJOB_1\nORG_1\nURL_1",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Marie Van den Broeck",
+          "replacement": "PERSON_1",
+          "start": 36,
+          "end": 56
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Operations Manager",
+          "replacement": "JOB_1",
+          "start": 63,
+          "end": 81
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Contoso Logistics",
+          "replacement": "ORG_1",
+          "start": 85,
+          "end": 102
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "€5.249,99",
+          "replacement": "AMOUNT_1",
+          "start": 130,
+          "end": 139
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "17/01/2026",
+          "replacement": "DATE_TIME_1",
+          "start": 146,
+          "end": 156
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+32 475 12 34 56",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 233,
+          "end": 249
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "marie.van-den-broeck@contoso-logistics.eu",
+          "replacement": "EMAIL_1",
+          "start": 270,
+          "end": 311
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Italiëlei 124, 2000 Antwerpen, Belgium",
+          "replacement": "LOCATION_1",
+          "start": 328,
+          "end": 366
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Marie Van den Broeck",
+          "replacement": "PERSON_1",
+          "start": 378,
+          "end": 398
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Operations Manager",
+          "replacement": "JOB_1",
+          "start": 399,
+          "end": 417
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Contoso Logistics",
+          "replacement": "ORG_1",
+          "start": 418,
+          "end": 435
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://contoso-logistics.eu",
+          "replacement": "URL_1",
+          "start": 436,
+          "end": 464
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_02",
+    "input": {
+      "subject": "Account access blocked",
+      "from": "john.doe@gmail.com",
+      "timestamp": "2026-01-20T18:02:11+01:00",
+      "body": "Hi,\n\nI can't login anymore. The system says my account is blocked for \"fraud attempts\" but that's nonsense.\nMy name: John Doe\nCustomer ID: 445590 (not PII category, keep)\nEmail: john.doe@gmail.com\nPhone: 0032 (0)2 555 01 02\n\nI live at Rue de la Loi 16, 1040 Bruxelles.\nPlease fix this before 21-01-2026 09:00.\n\nThanks,\nJohn"
+    },
+    "expected": {
+      "anonymized_text": "Hi,\n\nI can't login anymore. The system says my account is blocked for \"fraud attempts\" but that's nonsense.\nMy name: PERSON_1\nCustomer ID: 445590 (not PII category, keep)\nEmail: EMAIL_1\nPhone: PHONE_NUMBER_1\n\nI live at LOCATION_1.\nPlease fix this before DATE_TIME_1.\n\nThanks,\nPERSON_2",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "John Doe",
+          "replacement": "PERSON_1",
+          "start": 117,
+          "end": 125
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "john.doe@gmail.com",
+          "replacement": "EMAIL_1",
+          "start": 178,
+          "end": 196
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "0032 (0)2 555 01 02",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 204,
+          "end": 223
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Rue de la Loi 16, 1040 Bruxelles",
+          "replacement": "LOCATION_1",
+          "start": 235,
+          "end": 267
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "21-01-2026 09:00",
+          "replacement": "DATE_TIME_1",
+          "start": 292,
+          "end": 308
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "John",
+          "replacement": "PERSON_2",
+          "start": 319,
+          "end": 323
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_03",
+    "input": {
+      "subject": "Harassment report (forwarded)",
+      "from": "sara.peters@aurelius-support.eu",
+      "timestamp": "2026-01-21T07:31:45+01:00",
+      "body": "Forwarding the message below to abuse monitoring.\n\n-----Original Message-----\nFrom: tom.vandamme@evilmail.ru\nSent: 2026-01-21 07:12\nTo: support@aurelius-support.eu\nSubject: You will regret this\n\nHey Sara Peters,\n\nYou think you're smart? I'll find you at Blarenberglaan 3b, 2800 Mechelen.\nPay me €1,000 by 2026-01-22 23:59 or I'll come to your office at Aurelius Support Services NV.\n\nTrack me if you can: http://evilmail.ru/payme\nCall me: +7 916 555-44-33\n\nTom Vandamme"
+    },
+    "expected": {
+      "anonymized_text": "Forwarding the message below to abuse monitoring.\n\n-----Original Message-----\nFrom: EMAIL_1\nSent: DATE_TIME_1\nTo: EMAIL_2\nSubject: You will regret this\n\nHey PERSON_1,\n\nYou think you're smart? I'll find you at LOCATION_1.\nPay me AMOUNT_1 by DATE_TIME_2 or I'll come to your office at ORG_1.\n\nTrack me if you can: URL_1\nCall me: PHONE_NUMBER_1\n\nPERSON_2",
+      "entities": [
+        {
+          "entity_type": "EMAIL",
+          "original": "tom.vandamme@evilmail.ru",
+          "replacement": "EMAIL_1",
+          "start": 84,
+          "end": 108
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2026-01-21 07:12",
+          "replacement": "DATE_TIME_1",
+          "start": 115,
+          "end": 131
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "support@aurelius-support.eu",
+          "replacement": "EMAIL_2",
+          "start": 136,
+          "end": 163
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Sara Peters",
+          "replacement": "PERSON_1",
+          "start": 199,
+          "end": 210
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Blarenberglaan 3b, 2800 Mechelen",
+          "replacement": "LOCATION_1",
+          "start": 254,
+          "end": 286
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "€1,000",
+          "replacement": "AMOUNT_1",
+          "start": 295,
+          "end": 301
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2026-01-22 23:59",
+          "replacement": "DATE_TIME_2",
+          "start": 305,
+          "end": 321
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Aurelius Support Services NV",
+          "replacement": "ORG_1",
+          "start": 353,
+          "end": 381
+        },
+        {
+          "entity_type": "URL",
+          "original": "http://evilmail.ru/payme",
+          "replacement": "URL_1",
+          "start": 405,
+          "end": 429
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+7 916 555-44-33",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 439,
+          "end": 455
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Tom Vandamme",
+          "replacement": "PERSON_2",
+          "start": 457,
+          "end": 469
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_04",
+    "input": {
+      "subject": "Job application question – data privacy",
+      "from": "lina.kowalska@uniwarsaw.pl",
+      "timestamp": "2026-01-14T12:20:00+01:00",
+      "body": "Dear team,\n\nI'm applying for the Data Scientist position at Aurelius. I studied at University of Warsaw and did a summer course at MIT.\nCan you confirm whether my personal data will be deleted after the recruitment process?\n\nYou can reach me at lina.kowalska@uniwarsaw.pl or +48 600 321 987.\nBest regards,\nLina Kowalska"
+    },
+    "expected": {
+      "anonymized_text": "Dear team,\n\nI'm applying for the JOB_1 position at ORG_1. I studied at UNIVERSITY_1 and did a summer course at UNIVERSITY_2.\nCan you confirm whether my personal data will be deleted after the recruitment process?\n\nYou can reach me at EMAIL_1 or PHONE_NUMBER_1.\nBest regards,\nPERSON_1",
+      "entities": [
+        {
+          "entity_type": "JOB",
+          "original": "Data Scientist",
+          "replacement": "JOB_1",
+          "start": 33,
+          "end": 47
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Aurelius",
+          "replacement": "ORG_1",
+          "start": 60,
+          "end": 68
+        },
+        {
+          "entity_type": "UNIVERSITY",
+          "original": "University of Warsaw",
+          "replacement": "UNIVERSITY_1",
+          "start": 83,
+          "end": 103
+        },
+        {
+          "entity_type": "UNIVERSITY",
+          "original": "MIT",
+          "replacement": "UNIVERSITY_2",
+          "start": 131,
+          "end": 134
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "lina.kowalska@uniwarsaw.pl",
+          "replacement": "EMAIL_1",
+          "start": 245,
+          "end": 271
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+48 600 321 987",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 275,
+          "end": 290
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Lina Kowalska",
+          "replacement": "PERSON_1",
+          "start": 306,
+          "end": 319
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_05",
+    "input": {
+      "subject": "Suspicious phishing attempt from 'IT Support'",
+      "from": "it-support@aurelius-support.eu",
+      "timestamp": "2026-01-22T10:08:05+01:00",
+      "body": "Hello,\n\nWe detected unusual activity on your mailbox. To avoid suspension, verify your account immediately:\nhttps://aurelius-support.eu/security/verify?user=kimberly.hermans@aurelius-support.eu\n\nIf you have questions call 02 555 12 12.\n\nIT Support Team\nAurelius Support Services NV"
+    },
+    "expected": {
+      "anonymized_text": "Hello,\n\nWe detected unusual activity on your mailbox. To avoid suspension, verify your account immediately:\nURL_1\n\nIf you have questions call PHONE_NUMBER_1.\n\nIT Support Team\nORG_1",
+      "entities": [
+        {
+          "entity_type": "URL",
+          "original": "https://aurelius-support.eu/security/verify?user=kimberly.hermans@aurelius-support.eu",
+          "replacement": "URL_1",
+          "start": 108,
+          "end": 193
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "02 555 12 12",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 222,
+          "end": 234
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Aurelius Support Services NV",
+          "replacement": "ORG_1",
+          "start": 253,
+          "end": 281
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_06",
+    "input": {
+      "subject": "Payment details for refund",
+      "from": "pieter.declercq@outlook.com",
+      "timestamp": "2026-01-18T16:41:00+01:00",
+      "body": "Hi,\n\nPlease refund the overcharge to my bank account:\nIBAN: BE68 5390 0754 7034\nName: Pieter Declercq\nAddress: Chaussée de Charleroi 110, 1060 Saint-Gilles\nSSN: 85.11.02-123.45\n\nRefund amount should be 249,50 EUR.\n\nRegards,\nPieter"
+    },
+    "expected": {
+      "anonymized_text": "Hi,\n\nPlease refund the overcharge to my bank account:\nIBAN: IBAN_1\nName: PERSON_1\nAddress: LOCATION_1\nSSN: SSN_1\n\nRefund amount should be AMOUNT_1.\n\nRegards,\nPERSON_2",
+      "entities": [
+        {
+          "entity_type": "IBAN",
+          "original": "BE68 5390 0754 7034",
+          "replacement": "IBAN_1",
+          "start": 60,
+          "end": 79
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Pieter Declercq",
+          "replacement": "PERSON_1",
+          "start": 86,
+          "end": 101
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Chaussée de Charleroi 110, 1060 Saint-Gilles",
+          "replacement": "LOCATION_1",
+          "start": 111,
+          "end": 155
+        },
+        {
+          "entity_type": "SSN",
+          "original": "85.11.02-123.45",
+          "replacement": "SSN_1",
+          "start": 161,
+          "end": 176
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "249,50 EUR",
+          "replacement": "AMOUNT_1",
+          "start": 202,
+          "end": 212
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Pieter",
+          "replacement": "PERSON_2",
+          "start": 224,
+          "end": 230
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_07",
+    "input": {
+      "subject": "Complaint about agent – recorded call",
+      "from": "anne-marie.o'neill@bigbank.be",
+      "timestamp": "2026-01-21T14:55:39+01:00",
+      "body": "To whom it may concern,\n\nI spoke with your agent Ahmed El-Sayed yesterday (20 Jan 2026 around 15:30) and he was rude.\nI'm a Senior Analyst at BigBank SA/NV and expect better.\n\nCall me back: +32 2 333 44 55\nEmail: anne-marie.o'neill@bigbank.be\nLocation: Avenue Louise 500, 1050 Brussels\n\nRegards,\nAnne-Marie O'Neill"
+    },
+    "expected": {
+      "anonymized_text": "To whom it may concern,\n\nI spoke with your agent PERSON_1 yesterday (DATE_TIME_1 around DATE_TIME_2) and he was rude.\nI'm a JOB_1 at ORG_1 and expect better.\n\nCall me back: PHONE_NUMBER_1\nEmail: EMAIL_1\nLocation: LOCATION_1\n\nRegards,\nPERSON_2",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Ahmed El-Sayed",
+          "replacement": "PERSON_1",
+          "start": 49,
+          "end": 63
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "20 Jan 2026",
+          "replacement": "DATE_TIME_1",
+          "start": 75,
+          "end": 86
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "15:30",
+          "replacement": "DATE_TIME_2",
+          "start": 94,
+          "end": 99
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Senior Analyst",
+          "replacement": "JOB_1",
+          "start": 124,
+          "end": 138
+        },
+        {
+          "entity_type": "ORG",
+          "original": "BigBank SA/NV",
+          "replacement": "ORG_1",
+          "start": 142,
+          "end": 155
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+32 2 333 44 55",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 190,
+          "end": 205
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "anne-marie.o'neill@bigbank.be",
+          "replacement": "EMAIL_1",
+          "start": 213,
+          "end": 242
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Avenue Louise 500, 1050 Brussels",
+          "replacement": "LOCATION_1",
+          "start": 253,
+          "end": 285
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Anne-Marie O'Neill",
+          "replacement": "PERSON_2",
+          "start": 296,
+          "end": 314
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_08",
+    "input": {
+      "subject": "Spam campaign – multiple recipients",
+      "from": "marketing@shadydeals.com",
+      "timestamp": "2026-01-23T03:12:00+01:00",
+      "body": "HEY FRIEND!!!\n\nVisit www.shadydeals.com NOW and win €10,000!!!\nOr click https://www.shadydeals.com/win?ref=free\n\nContact our CEO \"Rick Powers\" at rick.powers@shadydeals.com.\n\nShadyDeals Ltd.\n1 Infinite Loop, 95014 Cupertino, CA"
+    },
+    "expected": {
+      "anonymized_text": "HEY FRIEND!!!\n\nVisit URL_1 NOW and win AMOUNT_1!!!\nOr click URL_2\n\nContact our JOB_1 \"PERSON_1\" at EMAIL_1.\n\nORG_1\nLOCATION_1",
+      "entities": [
+        {
+          "entity_type": "URL",
+          "original": "www.shadydeals.com",
+          "replacement": "URL_1",
+          "start": 21,
+          "end": 39
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "€10,000",
+          "replacement": "AMOUNT_1",
+          "start": 52,
+          "end": 59
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://www.shadydeals.com/win?ref=free",
+          "replacement": "URL_2",
+          "start": 72,
+          "end": 111
+        },
+        {
+          "entity_type": "JOB",
+          "original": "CEO",
+          "replacement": "JOB_1",
+          "start": 125,
+          "end": 128
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Rick Powers",
+          "replacement": "PERSON_1",
+          "start": 130,
+          "end": 141
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "rick.powers@shadydeals.com",
+          "replacement": "EMAIL_1",
+          "start": 146,
+          "end": 172
+        },
+        {
+          "entity_type": "ORG",
+          "original": "ShadyDeals Ltd.",
+          "replacement": "ORG_1",
+          "start": 175,
+          "end": 190
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "1 Infinite Loop, 95014 Cupertino, CA",
+          "replacement": "LOCATION_1",
+          "start": 191,
+          "end": 227
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_09",
+    "input": {
+      "subject": "Support case escalation – partner involved",
+      "from": "no-reply@servicenow.aurelius-support.eu",
+      "timestamp": "2026-01-22T09:00:00+01:00",
+      "body": "Case ESC-77219 created.\n\nCustomer: UCB Pharma\nContact person: Dr. Isabelle Laurent (Medical Affairs Lead)\nEmail: isabelle.laurent@ucb.com\nPhone: +32 470 99 88 77\nMeeting scheduled: 22/01/2026 11:00\n\nIncident location: Anderlecht, Brussels\nRelated link: https://servicenow.aurelius-support.eu/nav_to.do?uri=incident.do?sys_id=abc123"
+    },
+    "expected": {
+      "anonymized_text": "Case ESC-77219 created.\n\nCustomer: ORG_1\nContact person: PERSON_1 (JOB_1)\nEmail: EMAIL_1\nPhone: PHONE_NUMBER_1\nMeeting scheduled: DATE_TIME_1\n\nIncident location: LOCATION_1\nRelated link: URL_1",
+      "entities": [
+        {
+          "entity_type": "ORG",
+          "original": "UCB Pharma",
+          "replacement": "ORG_1",
+          "start": 35,
+          "end": 45
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Dr. Isabelle Laurent",
+          "replacement": "PERSON_1",
+          "start": 62,
+          "end": 82
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Medical Affairs Lead",
+          "replacement": "JOB_1",
+          "start": 84,
+          "end": 104
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "isabelle.laurent@ucb.com",
+          "replacement": "EMAIL_1",
+          "start": 113,
+          "end": 137
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+32 470 99 88 77",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 145,
+          "end": 161
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "22/01/2026 11:00",
+          "replacement": "DATE_TIME_1",
+          "start": 181,
+          "end": 197
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Anderlecht, Brussels",
+          "replacement": "LOCATION_1",
+          "start": 218,
+          "end": 238
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://servicenow.aurelius-support.eu/nav_to.do?uri=incident.do?sys_id=abc123",
+          "replacement": "URL_1",
+          "start": 253,
+          "end": 331
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_10",
+    "input": {
+      "subject": "Re: Contract amendment – university name ambiguous",
+      "from": "legal@northbridge-consulting.com",
+      "timestamp": "2026-01-10T08:05:00+01:00",
+      "body": "Hi Aurelius,\n\nAs discussed with Prof. Mark Johnson, we will update the clause for the Oxford contract.\nNote: 'Oxford' refers to University of Oxford in section 3, but to Oxford Instruments Ltd in section 5.\n\nPlease send the signed PDF to mark.johnson@northbridge-consulting.com by 2026/01/15.\n\nThanks,\nElena Rossi\nSenior Counsel\nNorthbridge Consulting\nwww.northbridge-consulting.com"
+    },
+    "expected": {
+      "anonymized_text": "Hi Aurelius,\n\nAs discussed with PERSON_1, we will update the clause for the ORG_1 contract.\nNote: 'ORG_1' refers to UNIVERSITY_1 in section 3, but to ORG_2 in section 5.\n\nPlease send the signed PDF to EMAIL_1 by DATE_TIME_1.\n\nThanks,\nPERSON_2\nJOB_1\nORG_3\nURL_1",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Prof. Mark Johnson",
+          "replacement": "PERSON_1",
+          "start": 32,
+          "end": 50
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Oxford",
+          "replacement": "ORG_1",
+          "start": 86,
+          "end": 92
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Oxford",
+          "replacement": "ORG_1",
+          "start": 110,
+          "end": 116
+        },
+        {
+          "entity_type": "UNIVERSITY",
+          "original": "University of Oxford",
+          "replacement": "UNIVERSITY_1",
+          "start": 128,
+          "end": 148
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Oxford Instruments Ltd",
+          "replacement": "ORG_2",
+          "start": 170,
+          "end": 192
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "mark.johnson@northbridge-consulting.com",
+          "replacement": "EMAIL_1",
+          "start": 238,
+          "end": 277
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2026/01/15",
+          "replacement": "DATE_TIME_1",
+          "start": 281,
+          "end": 291
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Elena Rossi",
+          "replacement": "PERSON_2",
+          "start": 302,
+          "end": 313
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Senior Counsel",
+          "replacement": "JOB_1",
+          "start": 314,
+          "end": 328
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Northbridge Consulting",
+          "replacement": "ORG_3",
+          "start": 329,
+          "end": 351
+        },
+        {
+          "entity_type": "URL",
+          "original": "www.northbridge-consulting.com",
+          "replacement": "URL_1",
+          "start": 352,
+          "end": 382
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_11",
+    "input": {
+      "subject": "Ticket update: address change",
+      "from": "julien.dupont@proximus.be",
+      "timestamp": "2026-01-23T11:45:00+01:00",
+      "body": "Bonjour,\n\nJe confirme mon changement d'adresse.\nAncienne adresse : Rue Royale 1, 1000 Bruxelles\nNouvelle adresse : Rue Royale 99, 1000 Bruxelles\n\nMon numéro de téléphone : 0471/22.33.44\nMon email : julien.dupont@proximus.be\n\nCordialement,\nJulien Dupont"
+    },
+    "expected": {
+      "anonymized_text": "Bonjour,\n\nJe confirme mon changement d'adresse.\nAncienne adresse : LOCATION_1\nNouvelle adresse : LOCATION_2\n\nMon numéro de téléphone : PHONE_NUMBER_1\nMon email : EMAIL_1\n\nCordialement,\nPERSON_1",
+      "entities": [
+        {
+          "entity_type": "LOCATION",
+          "original": "Rue Royale 1, 1000 Bruxelles",
+          "replacement": "LOCATION_1",
+          "start": 67,
+          "end": 95
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Rue Royale 99, 1000 Bruxelles",
+          "replacement": "LOCATION_2",
+          "start": 115,
+          "end": 144
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "0471/22.33.44",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 172,
+          "end": 185
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "julien.dupont@proximus.be",
+          "replacement": "EMAIL_1",
+          "start": 198,
+          "end": 223
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Julien Dupont",
+          "replacement": "PERSON_1",
+          "start": 239,
+          "end": 252
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_12",
+    "input": {
+      "subject": "Threat + re-identification attempt",
+      "from": "unknown@protonmail.com",
+      "timestamp": "2026-01-23T00:05:33+01:00",
+      "body": "Listen, Aurelius.\n\nI know your analyst is called Sofie De Smet and she works as a Nurse at Saint-Luc Hospital.\nHer personal email is sofie.desmet@protonmail.com and she lives near Leuven.\n\nPay 500€ today or I'll publish her details on https://pastebin.com/xyz.\n\n- The Watcher"
+    },
+    "expected": {
+      "anonymized_text": "Listen, ORG_1.\n\nI know your analyst is called PERSON_1 and she works as a JOB_1 at ORG_2.\nHer personal email is EMAIL_1 and she lives near LOCATION_1.\n\nPay AMOUNT_1 today or I'll publish her details on URL_1.\n\n- The Watcher",
+      "entities": [
+        {
+          "entity_type": "ORG",
+          "original": "Aurelius",
+          "replacement": "ORG_1",
+          "start": 8,
+          "end": 16
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Sofie De Smet",
+          "replacement": "PERSON_1",
+          "start": 49,
+          "end": 62
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Nurse",
+          "replacement": "JOB_1",
+          "start": 82,
+          "end": 87
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Saint-Luc Hospital",
+          "replacement": "ORG_2",
+          "start": 91,
+          "end": 109
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "sofie.desmet@protonmail.com",
+          "replacement": "EMAIL_1",
+          "start": 133,
+          "end": 160
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Leuven",
+          "replacement": "LOCATION_1",
+          "start": 180,
+          "end": 186
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "500€",
+          "replacement": "AMOUNT_1",
+          "start": 193,
+          "end": 197
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://pastebin.com/xyz",
+          "replacement": "URL_1",
+          "start": 235,
+          "end": 259
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_13",
+    "input": {
+      "subject": "Follow-up: training certificate",
+      "from": "pierre.martin@acme.fr",
+      "timestamp": "2026-01-12T15:10:00+01:00",
+      "body": "Hello,\n\nCould you re-send my training certificate? I attended the session on 2025-12-03 09:00 in Paris.\nMy employer is ACME France SAS. My manager, Claire Dubois (HR Manager), asked me to provide it.\n\nYou can call me at +33 6 12 34 56 78.\n\nThanks,\nPierre Martin\nhttps://acme.fr"
+    },
+    "expected": {
+      "anonymized_text": "Hello,\n\nCould you re-send my training certificate? I attended the session on DATE_TIME_1 in LOCATION_1.\nMy employer is ORG_1. My manager, PERSON_1 (JOB_1), asked me to provide it.\n\nYou can call me at PHONE_NUMBER_1.\n\nThanks,\nPERSON_2\nURL_1",
+      "entities": [
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2025-12-03 09:00",
+          "replacement": "DATE_TIME_1",
+          "start": 77,
+          "end": 93
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Paris",
+          "replacement": "LOCATION_1",
+          "start": 97,
+          "end": 102
+        },
+        {
+          "entity_type": "ORG",
+          "original": "ACME France SAS",
+          "replacement": "ORG_1",
+          "start": 119,
+          "end": 134
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Claire Dubois",
+          "replacement": "PERSON_1",
+          "start": 148,
+          "end": 161
+        },
+        {
+          "entity_type": "JOB",
+          "original": "HR Manager",
+          "replacement": "JOB_1",
+          "start": 163,
+          "end": 173
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+33 6 12 34 56 78",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 220,
+          "end": 237
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Pierre Martin",
+          "replacement": "PERSON_2",
+          "start": 248,
+          "end": 261
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://acme.fr",
+          "replacement": "URL_1",
+          "start": 262,
+          "end": 277
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_14",
+    "input": {
+      "subject": "Missing shipment – amount & multiple dates",
+      "from": "support@globex.com",
+      "timestamp": "2026-01-16T06:30:00+01:00",
+      "body": "Hello team,\n\nWe are missing 3 packages from our order. We paid USD 1,234.56 on Jan 5, 2026, and again 1.234,56 € on 06-01-2026.\nPlease investigate before 2026-01-18.\n\nRegards,\nGlobex Corporation\nContact: Lisa Chen (Supply Chain Lead)\nEmail: lisa.chen@globex.com\nPhone: +1 (415) 555-2671\nWebsite: https://globex.com/support\nAddress: 350 Fifth Avenue, New York, NY 10118"
+    },
+    "expected": {
+      "anonymized_text": "Hello team,\n\nWe are missing 3 packages from our order. We paid AMOUNT_1 on DATE_TIME_1, and again AMOUNT_2 on DATE_TIME_2.\nPlease investigate before DATE_TIME_3.\n\nRegards,\nORG_1\nContact: PERSON_1 (JOB_1)\nEmail: EMAIL_1\nPhone: PHONE_NUMBER_1\nWebsite: URL_1\nAddress: LOCATION_1",
+      "entities": [
+        {
+          "entity_type": "AMOUNT",
+          "original": "USD 1,234.56",
+          "replacement": "AMOUNT_1",
+          "start": 63,
+          "end": 75
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "Jan 5, 2026",
+          "replacement": "DATE_TIME_1",
+          "start": 79,
+          "end": 90
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "1.234,56 €",
+          "replacement": "AMOUNT_2",
+          "start": 102,
+          "end": 112
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "06-01-2026",
+          "replacement": "DATE_TIME_2",
+          "start": 116,
+          "end": 126
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2026-01-18",
+          "replacement": "DATE_TIME_3",
+          "start": 154,
+          "end": 164
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Globex Corporation",
+          "replacement": "ORG_1",
+          "start": 176,
+          "end": 194
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Lisa Chen",
+          "replacement": "PERSON_1",
+          "start": 204,
+          "end": 213
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Supply Chain Lead",
+          "replacement": "JOB_1",
+          "start": 215,
+          "end": 232
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "lisa.chen@globex.com",
+          "replacement": "EMAIL_1",
+          "start": 241,
+          "end": 261
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+1 (415) 555-2671",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 269,
+          "end": 286
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://globex.com/support",
+          "replacement": "URL_1",
+          "start": 296,
+          "end": 322
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "350 Fifth Avenue, New York, NY 10118",
+          "replacement": "LOCATION_1",
+          "start": 332,
+          "end": 368
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_15",
+    "input": {
+      "subject": "GDPR request – delete my data",
+      "from": "eva.vanhecke@kuleuven.be",
+      "timestamp": "2026-01-15T13:37:00+01:00",
+      "body": "Dear DPO,\n\nI hereby request deletion of my personal data under GDPR.\nName: Eva Vanhecke\nAffiliation: KU Leuven\nStudent email: eva.vanhecke@kuleuven.be\nMy student card number is 021245 (keep).\n\nI submitted a ticket on 2026-01-02 10:22:13.\n\nRegards,\nEva"
+    },
+    "expected": {
+      "anonymized_text": "Dear DPO,\n\nI hereby request deletion of my personal data under GDPR.\nName: PERSON_1\nAffiliation: ORG_1\nStudent email: EMAIL_1\nMy student card number is 021245 (keep).\n\nI submitted a ticket on DATE_TIME_1.\n\nRegards,\nPERSON_2",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Eva Vanhecke",
+          "replacement": "PERSON_1",
+          "start": 75,
+          "end": 87
+        },
+        {
+          "entity_type": "ORG",
+          "original": "KU Leuven",
+          "replacement": "ORG_1",
+          "start": 101,
+          "end": 110
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "eva.vanhecke@kuleuven.be",
+          "replacement": "EMAIL_1",
+          "start": 126,
+          "end": 150
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "2026-01-02 10:22:13",
+          "replacement": "DATE_TIME_1",
+          "start": 217,
+          "end": 236
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Eva",
+          "replacement": "PERSON_2",
+          "start": 248,
+          "end": 251
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_16",
+    "input": {
+      "subject": "Abuse: repeated offender (same person twice)",
+      "from": "mike.hunt@fakecorp.io",
+      "timestamp": "2026-01-22T22:22:22+01:00",
+      "body": "Hey Support,\n\nMike Hunt here again. You ignored me last time, Mike Hunt.\nI'm a 'Security Engineer' at FakeCorp and I'll ruin your systems.\n\nSend €2500 to my IBAN GB29 NWBK 6016 1331 9268 by 23 Jan 2026 23:00.\nOr I'll dox your team on www.doxbin.org.\n\n- Mike"
+    },
+    "expected": {
+      "anonymized_text": "Hey Support,\n\nPERSON_1 here again. You ignored me last time, PERSON_1.\nI'm a 'JOB_1' at ORG_1 and I'll ruin your systems.\n\nSend AMOUNT_1 to my IBAN IBAN_1 by DATE_TIME_1.\nOr I'll dox your team on URL_1.\n\n- Mike",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Mike Hunt",
+          "replacement": "PERSON_1",
+          "start": 14,
+          "end": 23
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Mike Hunt",
+          "replacement": "PERSON_1",
+          "start": 62,
+          "end": 71
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Security Engineer",
+          "replacement": "JOB_1",
+          "start": 80,
+          "end": 97
+        },
+        {
+          "entity_type": "ORG",
+          "original": "FakeCorp",
+          "replacement": "ORG_1",
+          "start": 102,
+          "end": 110
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "€2500",
+          "replacement": "AMOUNT_1",
+          "start": 145,
+          "end": 150
+        },
+        {
+          "entity_type": "IBAN",
+          "original": "GB29 NWBK 6016 1331 9268",
+          "replacement": "IBAN_1",
+          "start": 162,
+          "end": 186
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "23 Jan 2026 23:00",
+          "replacement": "DATE_TIME_1",
+          "start": 190,
+          "end": 207
+        },
+        {
+          "entity_type": "URL",
+          "original": "www.doxbin.org",
+          "replacement": "URL_1",
+          "start": 234,
+          "end": 248
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_17",
+    "input": {
+      "subject": "Appointment confirmation – multiple people",
+      "from": "appointments@aurelius-support.eu",
+      "timestamp": "2026-01-23T09:05:00+01:00",
+      "body": "Hello,\n\nYour appointment is confirmed.\n\nParticipants:\n- Kimberly Hermans (Product Owner)\n- Niels Van Acker (Solution Architect)\n\nDate/time: 23/01/2026 14:30\nLocation: Rue Belliard 40, 1040 Brussels\n\nJoin via Teams: https://teams.microsoft.com/l/meetup-join/19%3ameeting_ABCDEF\n\nIf you need to reschedule call +32 2 555 00 01.\n\nRegards,\nAurelius Scheduling"
+    },
+    "expected": {
+      "anonymized_text": "Hello,\n\nYour appointment is confirmed.\n\nParticipants:\n- PERSON_1 (JOB_1)\n- PERSON_2 (JOB_2)\n\nDate/time: DATE_TIME_1\nLocation: LOCATION_1\n\nJoin via Teams: URL_1\n\nIf you need to reschedule call PHONE_NUMBER_1.\n\nRegards,\nORG_1 Scheduling",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Kimberly Hermans",
+          "replacement": "PERSON_1",
+          "start": 56,
+          "end": 72
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Product Owner",
+          "replacement": "JOB_1",
+          "start": 74,
+          "end": 87
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Niels Van Acker",
+          "replacement": "PERSON_2",
+          "start": 91,
+          "end": 106
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Solution Architect",
+          "replacement": "JOB_2",
+          "start": 108,
+          "end": 126
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "23/01/2026 14:30",
+          "replacement": "DATE_TIME_1",
+          "start": 140,
+          "end": 156
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Rue Belliard 40, 1040 Brussels",
+          "replacement": "LOCATION_1",
+          "start": 167,
+          "end": 197
+        },
+        {
+          "entity_type": "URL",
+          "original": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_ABCDEF",
+          "replacement": "URL_1",
+          "start": 215,
+          "end": 276
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+32 2 555 00 01",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 309,
+          "end": 324
+        },
+        {
+          "entity_type": "ORG",
+          "original": "Aurelius",
+          "replacement": "ORG_1",
+          "start": 336,
+          "end": 344
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_18",
+    "input": {
+      "subject": "Password reset request with signature",
+      "from": "tom.jacobs@smallbiz.be",
+      "timestamp": "2026-01-23T08:44:10+01:00",
+      "body": "Hi,\n\nI forgot my password. Please reset it.\n\nThanks,\nTom Jacobs\nOwner - SmallBiz BV\nEmail: tom.jacobs@smallbiz.be\nTel: 0499 88 77 66\nWebsite: http://smallbiz.be\nAddress: Kerkstraat 12, 9000 Gent"
+    },
+    "expected": {
+      "anonymized_text": "Hi,\n\nI forgot my password. Please reset it.\n\nThanks,\nPERSON_1\nJOB_1 - ORG_1\nEmail: EMAIL_1\nTel: PHONE_NUMBER_1\nWebsite: URL_1\nAddress: LOCATION_1",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Tom Jacobs",
+          "replacement": "PERSON_1",
+          "start": 53,
+          "end": 63
+        },
+        {
+          "entity_type": "JOB",
+          "original": "Owner",
+          "replacement": "JOB_1",
+          "start": 64,
+          "end": 69
+        },
+        {
+          "entity_type": "ORG",
+          "original": "SmallBiz BV",
+          "replacement": "ORG_1",
+          "start": 72,
+          "end": 83
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "tom.jacobs@smallbiz.be",
+          "replacement": "EMAIL_1",
+          "start": 91,
+          "end": 113
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "0499 88 77 66",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 119,
+          "end": 132
+        },
+        {
+          "entity_type": "URL",
+          "original": "http://smallbiz.be",
+          "replacement": "URL_1",
+          "start": 142,
+          "end": 160
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Kerkstraat 12, 9000 Gent",
+          "replacement": "LOCATION_1",
+          "start": 170,
+          "end": 194
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_19",
+    "input": {
+      "subject": "Incident report – national ID format",
+      "from": "helpline@public-services.be",
+      "timestamp": "2026-01-09T17:02:00+01:00",
+      "body": "Geachte,\n\nIk wil een incident melden. Mijn naam is Bram Peeters.\nRijksregisternummer: 93.07.14-321.98\nAdres: Stationsstraat 5, 3000 Leuven\nEmail: bram.peeters@public-services.be\n\nMet vriendelijke groeten,\nBram Peeters"
+    },
+    "expected": {
+      "anonymized_text": "Geachte,\n\nIk wil een incident melden. Mijn naam is PERSON_1.\nRijksregisternummer: SSN_1\nAdres: LOCATION_1\nEmail: EMAIL_1\n\nMet vriendelijke groeten,\nPERSON_1",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Bram Peeters",
+          "replacement": "PERSON_1",
+          "start": 51,
+          "end": 63
+        },
+        {
+          "entity_type": "SSN",
+          "original": "93.07.14-321.98",
+          "replacement": "SSN_1",
+          "start": 86,
+          "end": 101
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Stationsstraat 5, 3000 Leuven",
+          "replacement": "LOCATION_1",
+          "start": 109,
+          "end": 138
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "bram.peeters@public-services.be",
+          "replacement": "EMAIL_1",
+          "start": 146,
+          "end": 177
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Bram Peeters",
+          "replacement": "PERSON_1",
+          "start": 205,
+          "end": 217
+        }
+      ]
+    }
+  },
+  {
+    "id": "email_20",
+    "input": {
+      "subject": "Re: Access request for research portal",
+      "from": "support@aurelius-support.eu",
+      "timestamp": "2026-01-11T21:17:00+01:00",
+      "body": "Good evening,\n\nCould you grant access to the Research Portal for Prof. Sarah Nguyen and her assistant Kevin Miller?\nThey are collaborating with ETH Zurich and Oxford University on a study.\n\nPlease add:\n- sarah.nguyen@ethz.ch\n- kevin.miller@oxford.ac.uk\n\nTheir office number is +41 44 632 11 11.\nBilling contact is ETH Zurich, Rämistrasse 101, 8092 Zürich.\nThe purchase order is for CHF 3'200.00 and should be active from 11 Jan 2026 22:00.\n\nMore info: research.ethz.ch/portal\n\nThanks,\nAurelius Support"
+    },
+    "expected": {
+      "anonymized_text": "Good evening,\n\nCould you grant access to the Research Portal for PERSON_1 and her assistant PERSON_2?\nThey are collaborating with ORG_1 and UNIVERSITY_1 on a study.\n\nPlease add:\n- EMAIL_1\n- EMAIL_2\n\nTheir office number is PHONE_NUMBER_1.\nBilling contact is ORG_1, LOCATION_1.\nThe purchase order is for AMOUNT_1 and should be active from DATE_TIME_1.\n\nMore info: URL_1\n\nThanks,\nAurelius Support",
+      "entities": [
+        {
+          "entity_type": "PERSON",
+          "original": "Prof. Sarah Nguyen",
+          "replacement": "PERSON_1",
+          "start": 65,
+          "end": 83
+        },
+        {
+          "entity_type": "PERSON",
+          "original": "Kevin Miller",
+          "replacement": "PERSON_2",
+          "start": 102,
+          "end": 114
+        },
+        {
+          "entity_type": "ORG",
+          "original": "ETH Zurich",
+          "replacement": "ORG_1",
+          "start": 144,
+          "end": 154
+        },
+        {
+          "entity_type": "UNIVERSITY",
+          "original": "Oxford University",
+          "replacement": "UNIVERSITY_1",
+          "start": 159,
+          "end": 176
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "sarah.nguyen@ethz.ch",
+          "replacement": "EMAIL_1",
+          "start": 204,
+          "end": 224
+        },
+        {
+          "entity_type": "EMAIL",
+          "original": "kevin.miller@oxford.ac.uk",
+          "replacement": "EMAIL_2",
+          "start": 227,
+          "end": 252
+        },
+        {
+          "entity_type": "PHONE_NUMBER",
+          "original": "+41 44 632 11 11",
+          "replacement": "PHONE_NUMBER_1",
+          "start": 277,
+          "end": 293
+        },
+        {
+          "entity_type": "ORG",
+          "original": "ETH Zurich",
+          "replacement": "ORG_1",
+          "start": 314,
+          "end": 324
+        },
+        {
+          "entity_type": "LOCATION",
+          "original": "Rämistrasse 101, 8092 Zürich",
+          "replacement": "LOCATION_1",
+          "start": 326,
+          "end": 354
+        },
+        {
+          "entity_type": "AMOUNT",
+          "original": "CHF 3'200.00",
+          "replacement": "AMOUNT_1",
+          "start": 382,
+          "end": 394
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "original": "11 Jan 2026 22:00",
+          "replacement": "DATE_TIME_1",
+          "start": 421,
+          "end": 438
+        },
+        {
+          "entity_type": "URL",
+          "original": "research.ethz.ch/portal",
+          "replacement": "URL_1",
+          "start": 452,
+          "end": 475
+        }
+      ]
+    }
+  }
+]

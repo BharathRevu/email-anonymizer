@@ -1,0 +1,21 @@
+Subject: Appointment confirmation – multiple people
+From: appointments@aurelius-support.eu
+Timestamp: 2026-01-23T09:05:00+01:00
+
+Hello,
+
+Your appointment is confirmed.
+
+Participants:
+- Kimberly Hermans (Product Owner)
+- Niels Van Acker (Solution Architect)
+
+Date/time: 23/01/2026 14:30
+Location: Rue Belliard 40, 1040 Brussels
+
+Join via Teams: https://teams.microsoft.com/l/meetup-join/19%3ameeting_ABCDEF
+
+If you need to reschedule call +32 2 555 00 01.
+
+Regards,
+Aurelius Scheduling

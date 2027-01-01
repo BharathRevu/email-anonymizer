@@ -1,0 +1,82 @@
+{
+  "anonymized_text": "Hi Aurelius,\n\nAs discussed with PERSON_1, we will update the clause for the ORG_1 contract.\nNote: 'ORG_1' refers to UNIVERSITY_1 in section 3, but to ORG_2 in section 5.\n\nPlease send the signed PDF to EMAIL_1 by DATE_TIME_1.\n\nThanks,\nPERSON_2\nJOB_1\nORG_3\nURL_1",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Prof. Mark Johnson",
+      "replacement": "PERSON_1",
+      "start": 32,
+      "end": 50
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Oxford",
+      "replacement": "ORG_1",
+      "start": 86,
+      "end": 92
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Oxford",
+      "replacement": "ORG_1",
+      "start": 110,
+      "end": 116
+    },
+    {
+      "entity_type": "UNIVERSITY",
+      "original": "University of Oxford",
+      "replacement": "UNIVERSITY_1",
+      "start": 128,
+      "end": 148
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Oxford Instruments Ltd",
+      "replacement": "ORG_2",
+      "start": 170,
+      "end": 192
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "mark.johnson@northbridge-consulting.com",
+      "replacement": "EMAIL_1",
+      "start": 238,
+      "end": 277
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "2026/01/15",
+      "replacement": "DATE_TIME_1",
+      "start": 281,
+      "end": 291
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Elena Rossi",
+      "replacement": "PERSON_2",
+      "start": 302,
+      "end": 313
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Senior Counsel",
+      "replacement": "JOB_1",
+      "start": 314,
+      "end": 328
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Northbridge Consulting",
+      "replacement": "ORG_3",
+      "start": 329,
+      "end": 351
+    },
+    {
+      "entity_type": "URL",
+      "original": "www.northbridge-consulting.com",
+      "replacement": "URL_1",
+      "start": 352,
+      "end": 382
+    }
+  ]
+}

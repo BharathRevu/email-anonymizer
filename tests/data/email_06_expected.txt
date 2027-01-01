@@ -1,0 +1,12 @@
+Hi,
+
+Please refund the overcharge to my bank account:
+IBAN: IBAN_1
+Name: PERSON_1
+Address: LOCATION_1
+SSN: SSN_1
+
+Refund amount should be AMOUNT_1.
+
+Regards,
+PERSON_2

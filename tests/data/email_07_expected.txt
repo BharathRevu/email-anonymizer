@@ -1,0 +1,11 @@
+To whom it may concern,
+
+I spoke with your agent PERSON_1 yesterday (DATE_TIME_1 around DATE_TIME_2) and he was rude.
+I'm a JOB_1 at ORG_1 and expect better.
+
+Call me back: PHONE_NUMBER_1
+Email: EMAIL_1
+Location: LOCATION_1
+
+Regards,
+PERSON_2

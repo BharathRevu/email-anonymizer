@@ -1,0 +1,26 @@
+{
+  "anonymized_text": "Hello,\n\nWe detected unusual activity on your mailbox. To avoid suspension, verify your account immediately:\nURL_1\n\nIf you have questions call PHONE_NUMBER_1.\n\nIT Support Team\nORG_1",
+  "entities": [
+    {
+      "entity_type": "URL",
+      "original": "https://aurelius-support.eu/security/verify?user=kimberly.hermans@aurelius-support.eu",
+      "replacement": "URL_1",
+      "start": 108,
+      "end": 193
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "02 555 12 12",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 222,
+      "end": 234
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Aurelius Support Services NV",
+      "replacement": "ORG_1",
+      "start": 253,
+      "end": 281
+    }
+  ]
+}

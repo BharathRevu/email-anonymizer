@@ -1,0 +1,40 @@
+{
+  "anonymized_text": "Geachte,\n\nIk wil een incident melden. Mijn naam is PERSON_1.\nRijksregisternummer: SSN_1\nAdres: LOCATION_1\nEmail: EMAIL_1\n\nMet vriendelijke groeten,\nPERSON_1",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Bram Peeters",
+      "replacement": "PERSON_1",
+      "start": 51,
+      "end": 63
+    },
+    {
+      "entity_type": "SSN",
+      "original": "93.07.14-321.98",
+      "replacement": "SSN_1",
+      "start": 86,
+      "end": 101
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Stationsstraat 5, 3000 Leuven",
+      "replacement": "LOCATION_1",
+      "start": 109,
+      "end": 138
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "bram.peeters@public-services.be",
+      "replacement": "EMAIL_1",
+      "start": 146,
+      "end": 177
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Bram Peeters",
+      "replacement": "PERSON_1",
+      "start": 205,
+      "end": 217
+    }
+  ]
+}

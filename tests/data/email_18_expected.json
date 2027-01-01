@@ -1,0 +1,54 @@
+{
+  "anonymized_text": "Hi,\n\nI forgot my password. Please reset it.\n\nThanks,\nPERSON_1\nJOB_1 - ORG_1\nEmail: EMAIL_1\nTel: PHONE_NUMBER_1\nWebsite: URL_1\nAddress: LOCATION_1",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Tom Jacobs",
+      "replacement": "PERSON_1",
+      "start": 53,
+      "end": 63
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Owner",
+      "replacement": "JOB_1",
+      "start": 64,
+      "end": 69
+    },
+    {
+      "entity_type": "ORG",
+      "original": "SmallBiz BV",
+      "replacement": "ORG_1",
+      "start": 72,
+      "end": 83
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "tom.jacobs@smallbiz.be",
+      "replacement": "EMAIL_1",
+      "start": 91,
+      "end": 113
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "0499 88 77 66",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 119,
+      "end": 132
+    },
+    {
+      "entity_type": "URL",
+      "original": "http://smallbiz.be",
+      "replacement": "URL_1",
+      "start": 142,
+      "end": 160
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Kerkstraat 12, 9000 Gent",
+      "replacement": "LOCATION_1",
+      "start": 170,
+      "end": 194
+    }
+  ]
+}

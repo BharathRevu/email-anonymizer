@@ -1,0 +1,68 @@
+{
+  "anonymized_text": "To whom it may concern,\n\nI spoke with your agent PERSON_1 yesterday (DATE_TIME_1 around DATE_TIME_2) and he was rude.\nI'm a JOB_1 at ORG_1 and expect better.\n\nCall me back: PHONE_NUMBER_1\nEmail: EMAIL_1\nLocation: LOCATION_1\n\nRegards,\nPERSON_2",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Ahmed El-Sayed",
+      "replacement": "PERSON_1",
+      "start": 49,
+      "end": 63
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "20 Jan 2026",
+      "replacement": "DATE_TIME_1",
+      "start": 75,
+      "end": 86
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "15:30",
+      "replacement": "DATE_TIME_2",
+      "start": 94,
+      "end": 99
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Senior Analyst",
+      "replacement": "JOB_1",
+      "start": 124,
+      "end": 138
+    },
+    {
+      "entity_type": "ORG",
+      "original": "BigBank SA/NV",
+      "replacement": "ORG_1",
+      "start": 142,
+      "end": 155
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+32 2 333 44 55",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 190,
+      "end": 205
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "anne-marie.o'neill@bigbank.be",
+      "replacement": "EMAIL_1",
+      "start": 213,
+      "end": 242
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Avenue Louise 500, 1050 Brussels",
+      "replacement": "LOCATION_1",
+      "start": 253,
+      "end": 285
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Anne-Marie O'Neill",
+      "replacement": "PERSON_2",
+      "start": 296,
+      "end": 314
+    }
+  ]
+}

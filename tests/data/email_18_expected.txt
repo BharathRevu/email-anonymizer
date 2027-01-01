@@ -1,0 +1,11 @@
+Hi,
+
+I forgot my password. Please reset it.
+
+Thanks,
+PERSON_1
+JOB_1 - ORG_1
+Email: EMAIL_1
+Tel: PHONE_NUMBER_1
+Website: URL_1
+Address: LOCATION_1

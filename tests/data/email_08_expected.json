@@ -1,0 +1,61 @@
+{
+  "anonymized_text": "HEY FRIEND!!!\n\nVisit URL_1 NOW and win AMOUNT_1!!!\nOr click URL_2\n\nContact our JOB_1 \"PERSON_1\" at EMAIL_1.\n\nORG_1\nLOCATION_1",
+  "entities": [
+    {
+      "entity_type": "URL",
+      "original": "www.shadydeals.com",
+      "replacement": "URL_1",
+      "start": 21,
+      "end": 39
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "€10,000",
+      "replacement": "AMOUNT_1",
+      "start": 52,
+      "end": 59
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://www.shadydeals.com/win?ref=free",
+      "replacement": "URL_2",
+      "start": 72,
+      "end": 111
+    },
+    {
+      "entity_type": "JOB",
+      "original": "CEO",
+      "replacement": "JOB_1",
+      "start": 125,
+      "end": 128
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Rick Powers",
+      "replacement": "PERSON_1",
+      "start": 130,
+      "end": 141
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "rick.powers@shadydeals.com",
+      "replacement": "EMAIL_1",
+      "start": 146,
+      "end": 172
+    },
+    {
+      "entity_type": "ORG",
+      "original": "ShadyDeals Ltd.",
+      "replacement": "ORG_1",
+      "start": 175,
+      "end": 190
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "1 Infinite Loop, 95014 Cupertino, CA",
+      "replacement": "LOCATION_1",
+      "start": 191,
+      "end": 227
+    }
+  ]
+}

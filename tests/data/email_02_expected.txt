@@ -1,0 +1,13 @@
+Hi,
+
+I can't login anymore. The system says my account is blocked for "fraud attempts" but that's nonsense.
+My name: PERSON_1
+Customer ID: 445590 (not PII category, keep)
+Email: EMAIL_1
+Phone: PHONE_NUMBER_1
+
+I live at LOCATION_1.
+Please fix this before DATE_TIME_1.
+
+Thanks,
+PERSON_2

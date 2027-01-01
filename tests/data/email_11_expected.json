@@ -1,0 +1,40 @@
+{
+  "anonymized_text": "Bonjour,\n\nJe confirme mon changement d'adresse.\nAncienne adresse : LOCATION_1\nNouvelle adresse : LOCATION_2\n\nMon numéro de téléphone : PHONE_NUMBER_1\nMon email : EMAIL_1\n\nCordialement,\nPERSON_1",
+  "entities": [
+    {
+      "entity_type": "LOCATION",
+      "original": "Rue Royale 1, 1000 Bruxelles",
+      "replacement": "LOCATION_1",
+      "start": 67,
+      "end": 95
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Rue Royale 99, 1000 Bruxelles",
+      "replacement": "LOCATION_2",
+      "start": 115,
+      "end": 144
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "0471/22.33.44",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 172,
+      "end": 185
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "julien.dupont@proximus.be",
+      "replacement": "EMAIL_1",
+      "start": 198,
+      "end": 223
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Julien Dupont",
+      "replacement": "PERSON_1",
+      "start": 239,
+      "end": 252
+    }
+  ]
+}

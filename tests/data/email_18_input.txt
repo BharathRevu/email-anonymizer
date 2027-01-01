@@ -1,0 +1,15 @@
+Subject: Password reset request with signature
+From: tom.jacobs@smallbiz.be
+Timestamp: 2026-01-23T08:44:10+01:00
+
+Hi,
+
+I forgot my password. Please reset it.
+
+Thanks,
+Tom Jacobs
+Owner - SmallBiz BV
+Email: tom.jacobs@smallbiz.be
+Tel: 0499 88 77 66
+Website: http://smallbiz.be
+Address: Kerkstraat 12, 9000 Gent

@@ -1,0 +1,61 @@
+{
+  "anonymized_text": "Hello,\n\nCould you re-send my training certificate? I attended the session on DATE_TIME_1 in LOCATION_1.\nMy employer is ORG_1. My manager, PERSON_1 (JOB_1), asked me to provide it.\n\nYou can call me at PHONE_NUMBER_1.\n\nThanks,\nPERSON_2\nURL_1",
+  "entities": [
+    {
+      "entity_type": "DATE_TIME",
+      "original": "2025-12-03 09:00",
+      "replacement": "DATE_TIME_1",
+      "start": 77,
+      "end": 93
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Paris",
+      "replacement": "LOCATION_1",
+      "start": 97,
+      "end": 102
+    },
+    {
+      "entity_type": "ORG",
+      "original": "ACME France SAS",
+      "replacement": "ORG_1",
+      "start": 119,
+      "end": 134
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Claire Dubois",
+      "replacement": "PERSON_1",
+      "start": 148,
+      "end": 161
+    },
+    {
+      "entity_type": "JOB",
+      "original": "HR Manager",
+      "replacement": "JOB_1",
+      "start": 163,
+      "end": 173
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+33 6 12 34 56 78",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 220,
+      "end": 237
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Pierre Martin",
+      "replacement": "PERSON_2",
+      "start": 248,
+      "end": 261
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://acme.fr",
+      "replacement": "URL_1",
+      "start": 262,
+      "end": 277
+    }
+  ]
+}

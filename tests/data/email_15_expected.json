@@ -1,0 +1,40 @@
+{
+  "anonymized_text": "Dear DPO,\n\nI hereby request deletion of my personal data under GDPR.\nName: PERSON_1\nAffiliation: ORG_1\nStudent email: EMAIL_1\nMy student card number is 021245 (keep).\n\nI submitted a ticket on DATE_TIME_1.\n\nRegards,\nPERSON_2",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Eva Vanhecke",
+      "replacement": "PERSON_1",
+      "start": 75,
+      "end": 87
+    },
+    {
+      "entity_type": "ORG",
+      "original": "KU Leuven",
+      "replacement": "ORG_1",
+      "start": 101,
+      "end": 110
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "eva.vanhecke@kuleuven.be",
+      "replacement": "EMAIL_1",
+      "start": 126,
+      "end": 150
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "2026-01-02 10:22:13",
+      "replacement": "DATE_TIME_1",
+      "start": 217,
+      "end": 236
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Eva",
+      "replacement": "PERSON_2",
+      "start": 248,
+      "end": 251
+    }
+  ]
+}

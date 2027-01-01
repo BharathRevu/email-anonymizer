@@ -1,0 +1,16 @@
+Subject: Payment details for refund
+From: pieter.declercq@outlook.com
+Timestamp: 2026-01-18T16:41:00+01:00
+
+Hi,
+
+Please refund the overcharge to my bank account:
+IBAN: BE68 5390 0754 7034
+Name: Pieter Declercq
+Address: Chaussée de Charleroi 110, 1060 Saint-Gilles
+SSN: 85.11.02-123.45
+
+Refund amount should be 249,50 EUR.
+
+Regards,
+Pieter

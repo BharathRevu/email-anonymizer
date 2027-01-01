@@ -1,0 +1,61 @@
+{
+  "anonymized_text": "Listen, ORG_1.\n\nI know your analyst is called PERSON_1 and she works as a JOB_1 at ORG_2.\nHer personal email is EMAIL_1 and she lives near LOCATION_1.\n\nPay AMOUNT_1 today or I'll publish her details on URL_1.\n\n- The Watcher",
+  "entities": [
+    {
+      "entity_type": "ORG",
+      "original": "Aurelius",
+      "replacement": "ORG_1",
+      "start": 8,
+      "end": 16
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Sofie De Smet",
+      "replacement": "PERSON_1",
+      "start": 49,
+      "end": 62
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Nurse",
+      "replacement": "JOB_1",
+      "start": 82,
+      "end": 87
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Saint-Luc Hospital",
+      "replacement": "ORG_2",
+      "start": 91,
+      "end": 109
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "sofie.desmet@protonmail.com",
+      "replacement": "EMAIL_1",
+      "start": 133,
+      "end": 160
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Leuven",
+      "replacement": "LOCATION_1",
+      "start": 180,
+      "end": 186
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "500€",
+      "replacement": "AMOUNT_1",
+      "start": 193,
+      "end": 197
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://pastebin.com/xyz",
+      "replacement": "URL_1",
+      "start": 235,
+      "end": 259
+    }
+  ]
+}

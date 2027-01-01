@@ -1,0 +1,17 @@
+Hello,
+
+Your appointment is confirmed.
+
+Participants:
+- PERSON_1 (JOB_1)
+- PERSON_2 (JOB_2)
+
+Date/time: DATE_TIME_1
+Location: LOCATION_1
+
+Join via Teams: URL_1
+
+If you need to reschedule call PHONE_NUMBER_1.
+
+Regards,
+ORG_1 Scheduling

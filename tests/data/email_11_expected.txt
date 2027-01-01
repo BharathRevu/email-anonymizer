@@ -1,0 +1,11 @@
+Bonjour,
+
+Je confirme mon changement d'adresse.
+Ancienne adresse : LOCATION_1
+Nouvelle adresse : LOCATION_2
+
+Mon numéro de téléphone : PHONE_NUMBER_1
+Mon email : EMAIL_1
+
+Cordialement,
+PERSON_1

@@ -1,0 +1,89 @@
+{
+  "anonymized_text": "Good evening,\n\nCould you grant access to the Research Portal for PERSON_1 and her assistant PERSON_2?\nThey are collaborating with ORG_1 and UNIVERSITY_1 on a study.\n\nPlease add:\n- EMAIL_1\n- EMAIL_2\n\nTheir office number is PHONE_NUMBER_1.\nBilling contact is ORG_1, LOCATION_1.\nThe purchase order is for AMOUNT_1 and should be active from DATE_TIME_1.\n\nMore info: URL_1\n\nThanks,\nAurelius Support",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Prof. Sarah Nguyen",
+      "replacement": "PERSON_1",
+      "start": 65,
+      "end": 83
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Kevin Miller",
+      "replacement": "PERSON_2",
+      "start": 102,
+      "end": 114
+    },
+    {
+      "entity_type": "ORG",
+      "original": "ETH Zurich",
+      "replacement": "ORG_1",
+      "start": 144,
+      "end": 154
+    },
+    {
+      "entity_type": "UNIVERSITY",
+      "original": "Oxford University",
+      "replacement": "UNIVERSITY_1",
+      "start": 159,
+      "end": 176
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "sarah.nguyen@ethz.ch",
+      "replacement": "EMAIL_1",
+      "start": 204,
+      "end": 224
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "kevin.miller@oxford.ac.uk",
+      "replacement": "EMAIL_2",
+      "start": 227,
+      "end": 252
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+41 44 632 11 11",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 277,
+      "end": 293
+    },
+    {
+      "entity_type": "ORG",
+      "original": "ETH Zurich",
+      "replacement": "ORG_1",
+      "start": 314,
+      "end": 324
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Rämistrasse 101, 8092 Zürich",
+      "replacement": "LOCATION_1",
+      "start": 326,
+      "end": 354
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "CHF 3'200.00",
+      "replacement": "AMOUNT_1",
+      "start": 382,
+      "end": 394
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "11 Jan 2026 22:00",
+      "replacement": "DATE_TIME_1",
+      "start": 421,
+      "end": 438
+    },
+    {
+      "entity_type": "URL",
+      "original": "research.ethz.ch/portal",
+      "replacement": "URL_1",
+      "start": 452,
+      "end": 475
+    }
+  ]
+}

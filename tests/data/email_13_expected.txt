@@ -1,0 +1,10 @@
+Hello,
+
+Could you re-send my training certificate? I attended the session on DATE_TIME_1 in LOCATION_1.
+My employer is ORG_1. My manager, PERSON_1 (JOB_1), asked me to provide it.
+
+You can call me at PHONE_NUMBER_1.
+
+Thanks,
+PERSON_2
+URL_1

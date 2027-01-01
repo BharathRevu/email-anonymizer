@@ -1,0 +1,12 @@
+Dear DPO,
+
+I hereby request deletion of my personal data under GDPR.
+Name: PERSON_1
+Affiliation: ORG_1
+Student email: EMAIL_1
+My student card number is 021245 (keep).
+
+I submitted a ticket on DATE_TIME_1.
+
+Regards,
+PERSON_2

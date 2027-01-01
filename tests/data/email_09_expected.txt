@@ -1,0 +1,10 @@
+Case ESC-77219 created.
+
+Customer: ORG_1
+Contact person: PERSON_1 (JOB_1)
+Email: EMAIL_1
+Phone: PHONE_NUMBER_1
+Meeting scheduled: DATE_TIME_1
+
+Incident location: LOCATION_1
+Related link: URL_1

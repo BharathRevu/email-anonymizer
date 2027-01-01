@@ -1,0 +1,61 @@
+{
+  "anonymized_text": "Hey Support,\n\nPERSON_1 here again. You ignored me last time, PERSON_1.\nI'm a 'JOB_1' at ORG_1 and I'll ruin your systems.\n\nSend AMOUNT_1 to my IBAN IBAN_1 by DATE_TIME_1.\nOr I'll dox your team on URL_1.\n\n- Mike",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Mike Hunt",
+      "replacement": "PERSON_1",
+      "start": 14,
+      "end": 23
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Mike Hunt",
+      "replacement": "PERSON_1",
+      "start": 62,
+      "end": 71
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Security Engineer",
+      "replacement": "JOB_1",
+      "start": 80,
+      "end": 97
+    },
+    {
+      "entity_type": "ORG",
+      "original": "FakeCorp",
+      "replacement": "ORG_1",
+      "start": 102,
+      "end": 110
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "€2500",
+      "replacement": "AMOUNT_1",
+      "start": 145,
+      "end": 150
+    },
+    {
+      "entity_type": "IBAN",
+      "original": "GB29 NWBK 6016 1331 9268",
+      "replacement": "IBAN_1",
+      "start": 162,
+      "end": 186
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "23 Jan 2026 23:00",
+      "replacement": "DATE_TIME_1",
+      "start": 190,
+      "end": 207
+    },
+    {
+      "entity_type": "URL",
+      "original": "www.doxbin.org",
+      "replacement": "URL_1",
+      "start": 234,
+      "end": 248
+    }
+  ]
+}

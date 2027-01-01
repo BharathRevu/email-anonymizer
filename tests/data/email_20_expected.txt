@@ -1,0 +1,17 @@
+Good evening,
+
+Could you grant access to the Research Portal for PERSON_1 and her assistant PERSON_2?
+They are collaborating with ORG_1 and UNIVERSITY_1 on a study.
+
+Please add:
+- EMAIL_1
+- EMAIL_2
+
+Their office number is PHONE_NUMBER_1.
+Billing contact is ORG_1, LOCATION_1.
+The purchase order is for AMOUNT_1 and should be active from DATE_TIME_1.
+
+More info: URL_1
+
+Thanks,
+Aurelius Support

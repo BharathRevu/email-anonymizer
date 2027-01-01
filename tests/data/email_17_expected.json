@@ -1,0 +1,68 @@
+{
+  "anonymized_text": "Hello,\n\nYour appointment is confirmed.\n\nParticipants:\n- PERSON_1 (JOB_1)\n- PERSON_2 (JOB_2)\n\nDate/time: DATE_TIME_1\nLocation: LOCATION_1\n\nJoin via Teams: URL_1\n\nIf you need to reschedule call PHONE_NUMBER_1.\n\nRegards,\nORG_1 Scheduling",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Kimberly Hermans",
+      "replacement": "PERSON_1",
+      "start": 56,
+      "end": 72
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Product Owner",
+      "replacement": "JOB_1",
+      "start": 74,
+      "end": 87
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Niels Van Acker",
+      "replacement": "PERSON_2",
+      "start": 91,
+      "end": 106
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Solution Architect",
+      "replacement": "JOB_2",
+      "start": 108,
+      "end": 126
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "23/01/2026 14:30",
+      "replacement": "DATE_TIME_1",
+      "start": 140,
+      "end": 156
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Rue Belliard 40, 1040 Brussels",
+      "replacement": "LOCATION_1",
+      "start": 167,
+      "end": 197
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_ABCDEF",
+      "replacement": "URL_1",
+      "start": 215,
+      "end": 276
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+32 2 555 00 01",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 309,
+      "end": 324
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Aurelius",
+      "replacement": "ORG_1",
+      "start": 336,
+      "end": 344
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "anonymized_text": "Hello Aurelius Support,\n\nMy name is PERSON_1. I am JOB_1 at ORG_1.\nWe received an invoice of AMOUNT_1 dated DATE_TIME_1 for shipment ID 8831, but it doesn't match our contract.\n\nPlease call me at PHONE_NUMBER_1 or email me back at EMAIL_1.\nOur address is LOCATION_1.\n\nRegards,\nPERSON_1\nJOB_1\nORG_1\nURL_1",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "Marie Van den Broeck",
+      "replacement": "PERSON_1",
+      "start": 36,
+      "end": 56
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Operations Manager",
+      "replacement": "JOB_1",
+      "start": 63,
+      "end": 81
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Contoso Logistics",
+      "replacement": "ORG_1",
+      "start": 85,
+      "end": 102
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "€5.249,99",
+      "replacement": "AMOUNT_1",
+      "start": 130,
+      "end": 139
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "17/01/2026",
+      "replacement": "DATE_TIME_1",
+      "start": 146,
+      "end": 156
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+32 475 12 34 56",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 233,
+      "end": 249
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "marie.van-den-broeck@contoso-logistics.eu",
+      "replacement": "EMAIL_1",
+      "start": 270,
+      "end": 311
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Italiëlei 124, 2000 Antwerpen, Belgium",
+      "replacement": "LOCATION_1",
+      "start": 328,
+      "end": 366
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Marie Van den Broeck",
+      "replacement": "PERSON_1",
+      "start": 378,
+      "end": 398
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Operations Manager",
+      "replacement": "JOB_1",
+      "start": 399,
+      "end": 417
+    },
+    {
+      "entity_type": "ORG",
+      "original": "Contoso Logistics",
+      "replacement": "ORG_1",
+      "start": 418,
+      "end": 435
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://contoso-logistics.eu",
+      "replacement": "URL_1",
+      "start": 436,
+      "end": 464
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Subject: Support case escalation – partner involved
+From: no-reply@servicenow.aurelius-support.eu
+Timestamp: 2026-01-22T09:00:00+01:00
+
+Case ESC-77219 created.
+
+Customer: UCB Pharma
+Contact person: Dr. Isabelle Laurent (Medical Affairs Lead)
+Email: isabelle.laurent@ucb.com
+Phone: +32 470 99 88 77
+Meeting scheduled: 22/01/2026 11:00
+
+Incident location: Anderlecht, Brussels
+Related link: https://servicenow.aurelius-support.eu/nav_to.do?uri=incident.do?sys_id=abc123

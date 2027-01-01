@@ -1,0 +1,47 @@
+{
+  "anonymized_text": "Hi,\n\nPlease refund the overcharge to my bank account:\nIBAN: IBAN_1\nName: PERSON_1\nAddress: LOCATION_1\nSSN: SSN_1\n\nRefund amount should be AMOUNT_1.\n\nRegards,\nPERSON_2",
+  "entities": [
+    {
+      "entity_type": "IBAN",
+      "original": "BE68 5390 0754 7034",
+      "replacement": "IBAN_1",
+      "start": 60,
+      "end": 79
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Pieter Declercq",
+      "replacement": "PERSON_1",
+      "start": 86,
+      "end": 101
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Chaussée de Charleroi 110, 1060 Saint-Gilles",
+      "replacement": "LOCATION_1",
+      "start": 111,
+      "end": 155
+    },
+    {
+      "entity_type": "SSN",
+      "original": "85.11.02-123.45",
+      "replacement": "SSN_1",
+      "start": 161,
+      "end": 176
+    },
+    {
+      "entity_type": "AMOUNT",
+      "original": "249,50 EUR",
+      "replacement": "AMOUNT_1",
+      "start": 202,
+      "end": 212
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Pieter",
+      "replacement": "PERSON_2",
+      "start": 224,
+      "end": 230
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Subject: Missing shipment – amount & multiple dates
+From: support@globex.com
+Timestamp: 2026-01-16T06:30:00+01:00
+
+Hello team,
+
+We are missing 3 packages from our order. We paid USD 1,234.56 on Jan 5, 2026, and again 1.234,56 € on 06-01-2026.
+Please investigate before 2026-01-18.
+
+Regards,
+Globex Corporation
+Contact: Lisa Chen (Supply Chain Lead)
+Email: lisa.chen@globex.com
+Phone: +1 (415) 555-2671
+Website: https://globex.com/support
+Address: 350 Fifth Avenue, New York, NY 10118

@@ -1,0 +1,47 @@
+{
+  "anonymized_text": "Hi,\n\nI can't login anymore. The system says my account is blocked for \"fraud attempts\" but that's nonsense.\nMy name: PERSON_1\nCustomer ID: 445590 (not PII category, keep)\nEmail: EMAIL_1\nPhone: PHONE_NUMBER_1\n\nI live at LOCATION_1.\nPlease fix this before DATE_TIME_1.\n\nThanks,\nPERSON_2",
+  "entities": [
+    {
+      "entity_type": "PERSON",
+      "original": "John Doe",
+      "replacement": "PERSON_1",
+      "start": 117,
+      "end": 125
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "john.doe@gmail.com",
+      "replacement": "EMAIL_1",
+      "start": 178,
+      "end": 196
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "0032 (0)2 555 01 02",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 204,
+      "end": 223
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Rue de la Loi 16, 1040 Bruxelles",
+      "replacement": "LOCATION_1",
+      "start": 235,
+      "end": 267
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "21-01-2026 09:00",
+      "replacement": "DATE_TIME_1",
+      "start": 292,
+      "end": 308
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "John",
+      "replacement": "PERSON_2",
+      "start": 319,
+      "end": 323
+    }
+  ]
+}

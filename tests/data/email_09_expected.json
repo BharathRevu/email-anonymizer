@@ -1,0 +1,61 @@
+{
+  "anonymized_text": "Case ESC-77219 created.\n\nCustomer: ORG_1\nContact person: PERSON_1 (JOB_1)\nEmail: EMAIL_1\nPhone: PHONE_NUMBER_1\nMeeting scheduled: DATE_TIME_1\n\nIncident location: LOCATION_1\nRelated link: URL_1",
+  "entities": [
+    {
+      "entity_type": "ORG",
+      "original": "UCB Pharma",
+      "replacement": "ORG_1",
+      "start": 35,
+      "end": 45
+    },
+    {
+      "entity_type": "PERSON",
+      "original": "Dr. Isabelle Laurent",
+      "replacement": "PERSON_1",
+      "start": 62,
+      "end": 82
+    },
+    {
+      "entity_type": "JOB",
+      "original": "Medical Affairs Lead",
+      "replacement": "JOB_1",
+      "start": 84,
+      "end": 104
+    },
+    {
+      "entity_type": "EMAIL",
+      "original": "isabelle.laurent@ucb.com",
+      "replacement": "EMAIL_1",
+      "start": 113,
+      "end": 137
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "original": "+32 470 99 88 77",
+      "replacement": "PHONE_NUMBER_1",
+      "start": 145,
+      "end": 161
+    },
+    {
+      "entity_type": "DATE_TIME",
+      "original": "22/01/2026 11:00",
+      "replacement": "DATE_TIME_1",
+      "start": 181,
+      "end": 197
+    },
+    {
+      "entity_type": "LOCATION",
+      "original": "Anderlecht, Brussels",
+      "replacement": "LOCATION_1",
+      "start": 218,
+      "end": 238
+    },
+    {
+      "entity_type": "URL",
+      "original": "https://servicenow.aurelius-support.eu/nav_to.do?uri=incident.do?sys_id=abc123",
+      "replacement": "URL_1",
+      "start": 253,
+      "end": 331
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Hello,
+
+We detected unusual activity on your mailbox. To avoid suspension, verify your account immediately:
+URL_1
+
+If you have questions call PHONE_NUMBER_1.
+
+IT Support Team
+ORG_1

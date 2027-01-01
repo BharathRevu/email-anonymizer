@@ -1,0 +1,13 @@
+Subject: Suspicious phishing attempt from 'IT Support'
+From: it-support@aurelius-support.eu
+Timestamp: 2026-01-22T10:08:05+01:00
+
+Hello,
+
+We detected unusual activity on your mailbox. To avoid suspension, verify your account immediately:
+https://aurelius-support.eu/security/verify?user=kimberly.hermans@aurelius-support.eu
+
+If you have questions call 02 555 12 12.
+
+IT Support Team
+Aurelius Support Services NV

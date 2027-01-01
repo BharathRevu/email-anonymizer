@@ -1,0 +1,15 @@
+Subject: Ticket update: address change
+From: julien.dupont@proximus.be
+Timestamp: 2026-01-23T11:45:00+01:00
+
+Bonjour,
+
+Je confirme mon changement d'adresse.
+Ancienne adresse : Rue Royale 1, 1000 Bruxelles
+Nouvelle adresse : Rue Royale 99, 1000 Bruxelles
+
+Mon numéro de téléphone : 0471/22.33.44
+Mon email : julien.dupont@proximus.be
+
+Cordialement,
+Julien Dupont

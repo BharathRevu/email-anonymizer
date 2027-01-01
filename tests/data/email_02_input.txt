@@ -1,0 +1,17 @@
+Subject: Account access blocked
+From: john.doe@gmail.com
+Timestamp: 2026-01-20T18:02:11+01:00
+
+Hi,
+
+I can't login anymore. The system says my account is blocked for "fraud attempts" but that's nonsense.
+My name: John Doe
+Customer ID: 445590 (not PII category, keep)
+Email: john.doe@gmail.com
+Phone: 0032 (0)2 555 01 02
+
+I live at Rue de la Loi 16, 1040 Bruxelles.
+Please fix this before 21-01-2026 09:00.
+
+Thanks,
+John
