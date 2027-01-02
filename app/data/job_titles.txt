@@ -148,3 +148,63 @@ Social Services Coordinator
 Public Safety Dispatcher
 City Clerk
 Civil Servant
+Applicatiebeheerder
+Applicatieontwikkelaar
+Softwareontwikkelaar
+Data-analist
+Datawetenschapper
+Systeembeheerder
+Netwerkbeheerder
+ICT-coördinator
+ICT-medewerker
+Cybersecurityanalist
+Verpleegkundige
+Zorgkundige
+Huisarts
+Arts-specialist
+Apotheker
+Kinesitherapeut
+Ergotherapeut
+Maatschappelijk werker
+Leerkracht
+Kleuteronderwijzer
+Onderwijzer lager onderwijs
+Advocaat
+Gerechtsdeurwaarder
+Boekhouder
+Financieel medewerker
+Personeelsverantwoordelijke
+HR-medewerker
+Logistiek bediende
+Commercieel medewerker
+Projectleider
+Développeur logiciel
+Analyste de données
+Scientifique des données
+Administrateur système
+Administrateur réseau
+Spécialiste en cybersécurité
+Technicien informatique
+Gestionnaire d'applications
+Coordinateur informatique
+Ingénieur logiciel
+Infirmier
+Infirmière
+Aide-soignant
+Aide-soignante
+Médecin généraliste
+Médecin spécialiste
+Pharmacien
+Pharmacienne
+Kinésithérapeute
+Ergothérapeute
+Assistant social
+Assistante sociale
+Enseignant
+Enseignante
+Instituteur
+Institutrice
+Avocat
+Huissier de justice
+Comptable
+Gestionnaire des ressources humaines

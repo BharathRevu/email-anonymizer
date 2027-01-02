@@ -11,7 +11,7 @@ In scope: plain-text email body, optional subject, sender and timestamp, the ent
 Out of scope for the PoC: reading mail from Exchange Online or the ticketing system, attachments, HTML parsing, quoted reply chains, authentication, and a production-grade key vault. These are described as the path to production in the proposal deck.
 
 ## 3. Assumptions
-- The PoC handles English text. Production would need Dutch and French at least, since the customer operates multi-language support centers.
+- The NER recognizer supports English, Dutch and French using language-specific small spaCy models. Model errors and less complete language coverage in other recognizers remain possible; production should evaluate the full detection pipeline across all supported languages.
 - Synthetic test data is acceptable, and plain text is acceptable.
 - The service runs inside the customer environment, so all models run locally and nothing is sent to external services.
 - Belgium is the default region for phone number and national number formats.
@@ -68,12 +68,12 @@ Cross-email consistency is optional and off by default. When enabled, the placeh
 Replacement is applied from the end of the text towards the start so earlier positions remain valid. The rest of the message is left unchanged.
 
 ## 8. Metadata
-If subject and sender are provided, they go through the same pipeline. A timestamp is generalized, for example reduced to date and hour, instead of replaced. The anonymized metadata is returned alongside the anonymized text.
+If subject and sender are provided, they go through the same detection, resolution and allowlist steps as the body, using the same pseudonymizer state so repeated values share placeholders. They are returned as anonymized metadata, while the entity list contains body entities only. A parseable timestamp is rounded down to the hour in ISO 8601 form while preserving its timezone offset; a date-only value remains a date. An unparseable timestamp is omitted.
 
 ## 9. API contract
 POST /anonymize accepts a JSON body with a required text field and optional subject, sender, timestamp and options. Options include switching on cross-email pseudonymization and including original values in the entity list.
 
-The response contains the anonymized text, anonymized metadata when provided, a list of entities, the configuration version and a request id. Each entity has an `entity_type`, `replacement`, `start`, `end`, and `confidence` field, plus `original_value` only when requested and allowed in the PoC.
+The response contains the anonymized text, optional `anonymized_subject` and `anonymized_sender`, the generalized timestamp, a body-only list of entities, the configuration version and a request id. Each entity has an `entity_type`, `replacement`, `start`, `end`, and `confidence` field, plus `original_value` only when requested and allowed in the PoC.
 
 GET /health returns the service status and the loaded model and configuration versions.
 

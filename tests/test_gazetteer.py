@@ -155,10 +155,10 @@ def test_job_requested_examples_have_exact_matches(
     [
         ("University of New Atlantis", "University of New Atlantis", 0.6),
         ("Royal Holloway University", "Royal Holloway University", 0.6),
-        ("Universiteit Gent", "Universiteit Gent", 0.6),
+        ("Universiteit Gent", "Universiteit Gent", 0.7),
         ("Universiteit Hasselt", "Universiteit Hasselt", 0.7),
         ("Université Lumière Lyon", "Université Lumière Lyon", 0.6),
-        ("Hogeschool Rotterdam", "Hogeschool Rotterdam", 0.6),
+        ("Hogeschool Rotterdam", "Hogeschool Rotterdam", 0.7),
         ("Institute Applied Sciences", "Institute Applied Sciences", 0.6),
         ("KU LEUVEN", "KU LEUVEN", 0.7),
     ],

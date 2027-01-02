@@ -68,6 +68,24 @@ ALLOWLIST: frozenset[str] = frozenset({
     "Aurelius Support Services",
 })
 
+COMPANY_SUFFIXES: tuple[str, ...] = (
+    "BV",
+    "B.V.",
+    "BVBA",
+    "NV",
+    "N.V.",
+    "SA",
+    "SRL",
+    "SPRL",
+    "VZW",
+    "ASBL",
+    "Ltd",
+    "LLC",
+    "Inc",
+    "GmbH",
+    "AG",
+)
+
 COUNTRY_NAMES: tuple[str, ...] = (
     "Belgium",
     "Belgique",
@@ -99,7 +117,62 @@ NER_IGNORE_TERMS: frozenset[str] = frozenset({
     "Courriel", "courriel", "COURRIEL",
     "Onderwerp", "onderwerp", "ONDERWERP",
     "Objet", "objet", "OBJET",
+    "Bonjour", "bonjour", "BONJOUR",
+    "Cordialement", "cordialement", "CORDIALEMENT",
+    "Geachte", "geachte", "GEACHTE",
+    "Met vriendelijke groeten", "met vriendelijke groeten",
+    "MET VRIENDELIJKE GROETEN",
+    "Rijksregisternummer", "rijksregisternummer", "RIJKSREGISTERNUMMER",
+    "Hello", "hello", "HELLO",
+    "Regards", "regards", "REGARDS",
+    "Timestamp", "timestamp", "TIMESTAMP",
 })
 
-CONFIG_VERSION: str = "1.0.13"
+SPAN_TRIM_TERMS: frozenset[str] = frozenset({
+    "hello",
+    "hi",
+    "hey",
+    "dear",
+    "regards",
+    "thanks",
+    "hallo",
+    "beste",
+    "geachte",
+    "goedendag",
+    "bonjour",
+    "bonsoir",
+    "cher",
+    "chère",
+    "madame",
+    "monsieur",
+    "mr",
+    "mrs",
+    "ms",
+    "dr",
+    "mevrouw",
+    "meneer",
+    "de heer",
+})
+
+NAME_PARTICLES: frozenset[str] = frozenset({
+    "van",
+    "von",
+    "de",
+    "den",
+    "der",
+    "di",
+    "da",
+    "du",
+    "des",
+    "del",
+    "della",
+    "le",
+    "la",
+    "ten",
+    "ter",
+    "el",
+    "al",
+})
+
+CONFIG_VERSION: str = "1.0.19"
 NER_SCORE: float = 0.6

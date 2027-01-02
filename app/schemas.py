@@ -38,6 +38,8 @@ class AnonymizeResponse(BaseModel):
     subject: str | None = None
     sender: str | None = None
     timestamp: str | None = None
+    anonymized_subject: str | None = None
+    anonymized_sender: str | None = None
     entities: list[Entity]
     config_version: str
     request_id: str

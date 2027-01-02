@@ -1,6 +1,7 @@
 """Build and run the application's Presidio entity recognizers."""
 
 from functools import lru_cache
+import logging
 
 from presidio_analyzer import AnalyzerEngine, RecognizerRegistry, RecognizerResult
 from presidio_analyzer.nlp_engine import SpacyNlpEngine
@@ -21,6 +22,7 @@ from app.detectors.structured import (
     URL_RECOGNIZER,
 )
 
+LOGGER = logging.getLogger(__name__)
 
 _ENTITY_LABELS = tuple(
     "EMAIL" if entity_type == "EMAIL_ADDRESS" else entity_type
@@ -95,8 +97,25 @@ def detect(text: str) -> list[Detection]:
                     _to_detection(result, recognizer.name or type(recognizer).__name__)
                 )
 
+    retained: list[Detection] = []
+    dropped_by_label: dict[str, int] = {}
+    for detection in detections:
+        matched_text = text[detection.start : detection.end]
+        if "\n" in matched_text or "\r" in matched_text:
+            dropped_by_label[detection.label] = (
+                dropped_by_label.get(detection.label, 0) + 1
+            )
+        else:
+            retained.append(detection)
+    if dropped_by_label:
+        counts = ", ".join(
+            f"{label}={count}"
+            for label, count in sorted(dropped_by_label.items())
+        )
+        LOGGER.info("Dropped detections spanning line breaks by label: %s", counts)
+
     return sorted(
-        detections,
+        retained,
         key=lambda detection: (
             detection.start,
             detection.end,

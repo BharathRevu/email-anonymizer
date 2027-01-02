@@ -15,13 +15,12 @@ def test_anonymize_request_accepts_text_only() -> None:
     assert request.options is None
 
 
-def test_anonymize_request_rejects_missing_text() -> None:
-    """Reject a request without the required text."""
+def test_anonymize_request_requires_text_but_accepts_empty_text() -> None:
+    """Require the text field while leaving blank-input handling to the pipeline."""
     with pytest.raises(ValidationError):
         AnonymizeRequest()
 
-    with pytest.raises(ValidationError):
-        AnonymizeRequest(text="")
+    assert AnonymizeRequest(text="").text == ""
 
 
 def test_entity_uses_entity_type_field() -> None:

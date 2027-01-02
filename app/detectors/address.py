@@ -13,13 +13,22 @@ LETTER = r"[^\W\d_]"
 CAPITALIZED_WORD = rf"[A-ZÀ-ÖØ-Þ]{LETTER}*(?:[-'’]{LETTER}+)*"
 WORD_SEPARATOR = r"[ -]"
 STREET_SUFFIX = (
-    r"straat|laan|lei|weg|plein|steenweg|dreef|avenue|rue|boulevard|street|road|square"
+    r"straat|laan|lei|weg|plein|steenweg|dreef|baan|singel|avenue|rue|"
+    r"boulevard|street|road|square"
 )
 STREET_CONNECTOR = r"de|la|le|van|der|den|du|des|del|da|di"
-STREET_NAME = (
+STREET_PREFIX = r"Rue|Avenue|Boulevard|Chaussée|Place|Allée|Quai|Impasse"
+GENERIC_STREET_NAME = (
     rf"{CAPITALIZED_WORD}(?:{WORD_SEPARATOR}(?:{STREET_CONNECTOR}|"
     rf"{CAPITALIZED_WORD}|(?i:{STREET_SUFFIX})))*"
 )
+PREFIXED_STREET_NAME = (
+    rf"(?:{STREET_PREFIX}){WORD_SEPARATOR}"
+    rf"(?:{STREET_CONNECTOR}{WORD_SEPARATOR})?{CAPITALIZED_WORD}"
+    rf"(?:{WORD_SEPARATOR}(?:{STREET_CONNECTOR}{WORD_SEPARATOR})?"
+    rf"{CAPITALIZED_WORD})*"
+)
+STREET_NAME = rf"(?:{PREFIXED_STREET_NAME}|{GENERIC_STREET_NAME})"
 HOUSE_NUMBER = rf"\d+{LETTER}?(?:/\d+)?"
 CITY_CONNECTOR = rf"(?i:{STREET_CONNECTOR})"
 CITY_NAME = (

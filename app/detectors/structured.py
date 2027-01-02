@@ -1,5 +1,6 @@
 """Detect structured entities including emails, URLs, identifiers, amounts, and dates."""
 
+import re
 from typing import Any
 
 from presidio_analyzer import Pattern, PatternRecognizer, RecognizerResult
@@ -34,42 +35,106 @@ URL_RECOGNIZER = PatternRecognizer(
     ],
 )
 
-# Match Belgian national numbers in their dotted-and-dashed format.
-SSN_RECOGNIZER = PatternRecognizer(
-    supported_entity="SSN",
-    name="national_numbers",
-    patterns=[
-        Pattern(
-            name="ssn",
-            regex=r"\b\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}\b",
-            score=0.97,
-        )
-    ],
+# Match Belgian national numbers by format; checksums never reject a match.
+SSN_PATTERN = r"\b\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}\b"
+SSN_SCORE = 0.97
+SSN_CONTEXT_PATTERN = re.compile(
+    r"(?<!\w)(?:Rijksregisternummer|rijksregister|numéro national|"
+    r"registre national|national number|SSN|national ID)(?!\w)\s*:?\s*$",
+    re.IGNORECASE,
 )
 
+
+class SsnRecognizer(PatternRecognizer):
+    """Recognize Belgian national numbers and boost labeled matches."""
+
+    def __init__(self) -> None:
+        """Initialize the format pattern and base confidence."""
+        super().__init__(
+            supported_entity="SSN",
+            name="national_numbers",
+            patterns=[Pattern("ssn", SSN_PATTERN, SSN_SCORE)],
+        )
+
+    def analyze(
+        self,
+        text: str,
+        entities: list[str],
+        nlp_artifacts: Any = None,
+        regex_flags: int | None = None,
+    ) -> list[RecognizerResult]:
+        """Return format matches and raise confidence after known context labels."""
+        results = super().analyze(text, entities, nlp_artifacts, regex_flags)
+        return [
+            RecognizerResult(
+                result.entity_type,
+                result.start,
+                result.end,
+                min(result.score + 0.03, 1.0)
+                if _has_ssn_context(text, result.start)
+                else result.score,
+            )
+            for result in results
+        ]
+
+
+def _has_ssn_context(text: str, start: int) -> bool:
+    """Check whether a supported label appears directly before the number."""
+    return SSN_CONTEXT_PATTERN.search(text[:start]) is not None
+
+
+SSN_RECOGNIZER = SsnRecognizer()
+
 # Match grouped or decimal amounts only when a currency symbol or code is present.
+CURRENCY_CODES = r"EUR|USD|CHF|GBP"
+AMOUNT_SPACE = r"[ \u00a0\u202f]"
+AMOUNT_GROUP_SEPARATOR = r"[.,' \u00a0\u202f]"
+AMOUNT_NUMBER = (
+    rf"(?:\d{{1,3}}(?:{AMOUNT_GROUP_SEPARATOR}\d{{3}})+(?:[.,]\d{{1,2}})?"
+    rf"|\d+(?:[.,]\d{{1,2}})?)"
+)
 AMOUNT_RECOGNIZER = PatternRecognizer(
     supported_entity="AMOUNT",
     name="amounts",
     patterns=[
         Pattern(
             name="amount",
-            regex=r"(?<![\w])(?:€\s*(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)|(?:EUR|USD|CHF|GBP)\s+(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)|(?:\d{1,3}(?:[.,' ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(?:€|\b(?:EUR|USD|CHF|GBP)\b|\beuros?\b))(?![\w])",
+            regex=(
+                rf"(?<![\w])(?:€{AMOUNT_SPACE}*{AMOUNT_NUMBER}|"
+                rf"(?:{CURRENCY_CODES}){AMOUNT_SPACE}+{AMOUNT_NUMBER}|"
+                rf"{AMOUNT_NUMBER}{AMOUNT_SPACE}*"
+                rf"(?:€|\b(?:{CURRENCY_CODES})\b|\beuros?\b))(?![\w])"
+            ),
             score=0.94,
         )
     ],
 )
 
 # Match numeric dates, named January dates, and ISO timestamps with fractional seconds.
+MONTH_NAMES = (
+    r"January|February|March|April|May|June|July|August|September|October|"
+    r"November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|"
+    r"januari|februari|maart|april|mei|juni|juli|augustus|september|"
+    r"oktober|november|december|janvier|février|mars|avril|mai|juin|"
+    r"juillet|août|septembre|octobre|novembre|décembre"
+)
+ISO_DATE_TIME = (
+    r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}"
+    r"(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?"
+)
+DATE_TIME_PATTERN = (
+    rf"\b(?:{ISO_DATE_TIME}|"
+    rf"\d{{1,2}}/\d{{1,2}}/\d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
+    rf"\d{{1,2}}-\d{{1,2}}-\d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
+    rf"\d{{1,2}} (?i:{MONTH_NAMES}) \d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
+    rf"(?i:{MONTH_NAMES}) \d{{1,2}}, \d{{4}}|"
+    rf"\d{{4}}/\d{{2}}/\d{{2}})\b"
+)
 DATE_TIME_RECOGNIZER = PatternRecognizer(
     supported_entity="DATE_TIME",
     name="date_times",
     patterns=[
-        Pattern(
-            name="date_time",
-            regex=r"\b(?:\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?|\d{1,2}/\d{1,2}/\d{4}(?:[ T]\d{2}:\d{2})?|\d{1,2}-\d{1,2}-\d{4}(?:[ T]\d{2}:\d{2})?|\d{1,2} Jan(?:uary)? \d{4}(?:[ T]\d{2}:\d{2})?|Jan(?:uary)? \d{1,2}, \d{4}|\d{4}/\d{2}/\d{2})\b",
-            score=0.94,
-        )
+        Pattern("date_time", DATE_TIME_PATTERN, 0.94)
     ],
 )
 
