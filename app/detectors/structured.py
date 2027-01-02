@@ -23,17 +23,51 @@ EMAIL_RECOGNIZER = PatternRecognizer(
 )
 
 # Match links with optional schemes and paths, including bare domains but not email domains.
-URL_RECOGNIZER = PatternRecognizer(
-    supported_entity="URL",
-    name="urls",
-    patterns=[
-        Pattern(
-            name="url",
-            regex=r"(?<![\w@.-])(?:https?://)?(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![\w.-])(?:[/?#][^\s<>()[\]]*)?",
-            score=0.98,
+class UrlRecognizer(PatternRecognizer):
+    """Recognize URLs without including sentence-ending punctuation."""
+
+    def __init__(self) -> None:
+        """Initialize the URL pattern."""
+        super().__init__(
+            supported_entity="URL",
+            name="urls",
+            patterns=[
+                Pattern(
+                    name="url",
+                    regex=r"(?<![\w@.-])(?:https?://)?(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![\w-]|\.[A-Za-z0-9])(?:[/?#][^\s<>()[\]]*)?",
+                    score=0.98,
+                )
+            ],
         )
-    ],
-)
+
+    def analyze(
+        self,
+        text: str,
+        entities: list[str],
+        nlp_artifacts: Any = None,
+        regex_flags: int | None = None,
+    ) -> list[RecognizerResult]:
+        """Return URL spans trimmed of terminal punctuation."""
+        results: list[RecognizerResult] = []
+        for result in super().analyze(
+            text, entities, nlp_artifacts, regex_flags
+        ):
+            end = result.end
+            while end > result.start and text[end - 1] in ".,":
+                end -= 1
+            if end > result.start:
+                results.append(
+                    RecognizerResult(
+                        result.entity_type,
+                        result.start,
+                        end,
+                        result.score,
+                    )
+                )
+        return results
+
+
+URL_RECOGNIZER = UrlRecognizer()
 
 # Match Belgian national numbers by format; checksums never reject a match.
 SSN_PATTERN = r"\b\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}\b"
@@ -124,6 +158,7 @@ ISO_DATE_TIME = (
 )
 DATE_TIME_PATTERN = (
     rf"\b(?:{ISO_DATE_TIME}|"
+    rf"\d{{1,2}}:\d{{2}}|"
     rf"\d{{1,2}}/\d{{1,2}}/\d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
     rf"\d{{1,2}}-\d{{1,2}}-\d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
     rf"\d{{1,2}} (?i:{MONTH_NAMES}) \d{{4}}(?:[ T]\d{{2}}:\d{{2}})?|"
@@ -160,7 +195,7 @@ class IbanRecognizer(PatternRecognizer):
             patterns=[
                 Pattern(
                     name="iban",
-                    regex=r"\b[A-Z]{2}\d{2}(?:(?: ?[A-Z0-9]{4}){2} ?[A-Z0-9]{3,4}|(?: ?[A-Z0-9]{4}){3,6} ?[A-Z0-9]{1,4}|(?: ?[A-Z0-9]{4}){7} ?[A-Z0-9]{1,2})\b",
+                    regex=r"\b(?-i:[A-Z]{2}\d{2})(?:(?: ?(?-i:[A-Z0-9]{4})){2} ?(?-i:[A-Z0-9]{3,4})|(?: ?(?-i:[A-Z0-9]{4})){3,6} ?(?-i:[A-Z0-9]{1,4})|(?: ?(?-i:[A-Z0-9]{4})){7} ?(?-i:[A-Z0-9]{1,2}))\b(?! ?[A-Z0-9]{4}\b)",
                     score=0.97,
                 )
             ],

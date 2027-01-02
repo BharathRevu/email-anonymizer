@@ -12,6 +12,7 @@ class Detection:
     end: int
     score: float
     recognizer_name: str
+    original_value: str | None = None
 
     @property
     def label(self) -> str:

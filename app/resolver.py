@@ -1,8 +1,10 @@
 """Resolve overlapping and conflicting entity detections."""
 
+from dataclasses import replace
+import re
 from typing import Protocol, TypeVar
 
-from app.config import ALLOWLIST, TYPE_PRIORITY
+from app.config import ALLOWLIST, NER_RECOGNIZER_NAME, TYPE_PRIORITY
 from app.detectors.base import Detection
 from app.schemas import Entity
 
@@ -21,6 +23,95 @@ _PRIORITY["EMAIL_ADDRESS"] = _PRIORITY["EMAIL"]
 _NORMALIZED_ALLOWLIST = frozenset(
     " ".join(entry.lower().split()) for entry in ALLOWLIST
 )
+_ALPHABETIC_WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
+
+
+def refine_statistical_spans(detections: list[Detection]) -> list[Detection]:
+    """Remove trusted overlaps from spaCy spans, keeping informative leftovers."""
+    trusted = [
+        detection
+        for detection in detections
+        if detection.recognizer_name != NER_RECOGNIZER_NAME
+    ]
+    statistical = [
+        detection
+        for detection in detections
+        if detection.recognizer_name == NER_RECOGNIZER_NAME
+    ]
+
+    refined = trusted.copy()
+    for detection in statistical:
+        fragments = [(detection.start, detection.end)]
+        for trusted_detection in sorted(
+            trusted, key=lambda item: (item.start, item.end)
+        ):
+            remaining: list[tuple[int, int]] = []
+            for start, end in fragments:
+                if (
+                    trusted_detection.start >= end
+                    or trusted_detection.end <= start
+                ):
+                    remaining.append((start, end))
+                    continue
+                if start < trusted_detection.start:
+                    remaining.append((start, trusted_detection.start))
+                if trusted_detection.end < end:
+                    remaining.append((trusted_detection.end, end))
+            fragments = remaining
+            if not fragments:
+                break
+
+        for start, end in fragments:
+            start, end, value = _informative_fragment(detection, start, end)
+            if start < end:
+                refined.append(
+                    replace(
+                        detection,
+                        start=start,
+                        end=end,
+                        original_value=value,
+                    )
+                )
+
+    return sorted(
+        refined,
+        key=lambda detection: (
+            detection.start,
+            detection.end,
+            detection.label,
+            detection.recognizer_name,
+            detection.score,
+        ),
+    )
+
+
+def _informative_fragment(
+    detection: Detection, start: int, end: int
+) -> tuple[int, int, str | None]:
+    """Trim fragment boundaries and reject uninformative text when available."""
+    value = detection.original_value
+    if value is None:
+        return (start, end, None) if end - start >= 3 else (start, start, None)
+
+    value_offset = start - detection.start
+    fragment = value[value_offset : value_offset + end - start]
+    left = 0
+    right = len(fragment)
+    while left < right and not fragment[left].isalnum():
+        left += 1
+    while right > left and not fragment[right - 1].isalnum():
+        right -= 1
+    fragment = fragment[left:right]
+    start += left
+    end = start + len(fragment)
+    words = _ALPHABETIC_WORD.findall(fragment)
+    if (
+        len(fragment) < 3
+        or not any(character.isalpha() for character in fragment)
+        or (words and all(word.islower() for word in words))
+    ):
+        return (start, start, None)
+    return start, end, fragment
 
 
 def apply_allowlist(

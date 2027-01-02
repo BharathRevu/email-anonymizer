@@ -2,11 +2,16 @@
 
 from functools import lru_cache
 import logging
+import re
 
 from presidio_analyzer import AnalyzerEngine, RecognizerRegistry, RecognizerResult
 from presidio_analyzer.nlp_engine import SpacyNlpEngine
 
-from app.config import DEFAULT_SCORE_THRESHOLDS, ENTITY_LABELS
+from app.config import (
+    DEFAULT_SCORE_THRESHOLDS,
+    ENTITY_LABELS,
+    NER_RECOGNIZER_NAME,
+)
 from app.detectors.address import ADDRESS_RECOGNIZER
 from app.detectors.base import Detection
 from app.detectors.gazetteer import JOB_RECOGNIZER, UNIVERSITY_RECOGNIZER
@@ -21,8 +26,14 @@ from app.detectors.structured import (
     SSN_RECOGNIZER,
     URL_RECOGNIZER,
 )
+from app.resolver import refine_statistical_spans
 
 LOGGER = logging.getLogger(__name__)
+_LINE_BREAKS = frozenset("\r\n\v\f\x1c\x1d\x1e\x85\u2028\u2029")
+_UNIVERSITY_ORG_CONTEXT = re.compile(
+    r"(?:affiliation|collaborating with|billing contact is)\s*:?\s*$",
+    re.IGNORECASE,
+)
 
 _ENTITY_LABELS = tuple(
     "EMAIL" if entity_type == "EMAIL_ADDRESS" else entity_type
@@ -62,14 +73,23 @@ def _get_analyzer() -> AnalyzerEngine:
     )
 
 
-def _to_detection(result: RecognizerResult, recognizer_name: str) -> Detection:
+def _to_detection(
+    result: RecognizerResult, recognizer_name: str, text: str
+) -> Detection:
     """Convert a Presidio result to the application's detection model."""
+    entity_type = result.entity_type
+    if (
+        entity_type == "UNIVERSITY"
+        and _UNIVERSITY_ORG_CONTEXT.search(text[: result.start].rsplit("\n", 1)[-1])
+    ):
+        entity_type = "ORG"
     return Detection(
-        entity_type=result.entity_type,
+        entity_type=entity_type,
         start=result.start,
         end=result.end,
         score=result.score,
         recognizer_name=recognizer_name,
+        original_value=text[result.start : result.end],
     )
 
 
@@ -94,14 +114,18 @@ def detect(text: str) -> list[Detection]:
             threshold = DEFAULT_SCORE_THRESHOLDS[result.entity_type]
             if result.score >= threshold:
                 detections.append(
-                    _to_detection(result, recognizer.name or type(recognizer).__name__)
+                    _to_detection(
+                        result,
+                        recognizer.name or type(recognizer).__name__,
+                        text,
+                    )
                 )
 
     retained: list[Detection] = []
     dropped_by_label: dict[str, int] = {}
     for detection in detections:
         matched_text = text[detection.start : detection.end]
-        if "\n" in matched_text or "\r" in matched_text:
+        if any(character in _LINE_BREAKS for character in matched_text):
             dropped_by_label[detection.label] = (
                 dropped_by_label.get(detection.label, 0) + 1
             )
@@ -114,8 +138,9 @@ def detect(text: str) -> list[Detection]:
         )
         LOGGER.info("Dropped detections spanning line breaks by label: %s", counts)
 
+    refined = refine_statistical_spans(retained)
     return sorted(
-        retained,
+        refined,
         key=lambda detection: (
             detection.start,
             detection.end,

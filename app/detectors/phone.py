@@ -1,5 +1,7 @@
 """Detect phone numbers in email text."""
 
+import re
+
 from phonenumbers import Leniency, PhoneNumberMatcher, is_valid_number
 from presidio_analyzer import EntityRecognizer, RecognizerResult
 
@@ -7,6 +9,9 @@ from app.detectors.base import Detection
 
 
 DEFAULT_REGION = "BE"
+_DATE_LIKE_PHONE_NUMBER = re.compile(
+    r"(?:\d{4}[-/]\d{2}[-/]\d{2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})"
+)
 
 
 def detect_phone_numbers(text: str) -> list[Detection]:
@@ -17,6 +22,8 @@ def detect_phone_numbers(text: str) -> list[Detection]:
         DEFAULT_REGION,
         leniency=Leniency.POSSIBLE,
     ):
+        if _DATE_LIKE_PHONE_NUMBER.fullmatch(match.raw_string.strip()):
+            continue
         detections.append(
             Detection(
                 entity_type="PHONE_NUMBER",

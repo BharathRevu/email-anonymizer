@@ -57,6 +57,16 @@ POSTAL_CITY_PATTERN = (
     rf"(?<!\w){POSTAL_CODE} (?!(?i:{CURRENCY_WORD})(?!\w))"
     rf"{CITY_NAME}{CITY_END}(?!\w)"
 )
+US_ADDRESS_PATTERN = (
+    rf"(?<!\w)\d{{1,6}} {CAPITALIZED_WORD}"
+    rf"(?:[ -]{CAPITALIZED_WORD})*, \d{{5}} {CAPITALIZED_WORD}"
+    rf"(?:[ -]{CAPITALIZED_WORD})*, [A-Z]{{2}}(?!\w)"
+)
+US_STATE_ADDRESS_PATTERN = (
+    rf"(?<!\w)\d{{1,6}} {CAPITALIZED_WORD}"
+    rf"(?:[ -]{CAPITALIZED_WORD})*, {CAPITALIZED_WORD}"
+    rf"(?:[ -]{CAPITALIZED_WORD})*, [A-Z]{{2}} \d{{5}}(?!\w)"
+)
 
 
 class BelgianAddressRecognizer(PatternRecognizer):
@@ -69,6 +79,8 @@ class BelgianAddressRecognizer(PatternRecognizer):
             name="belgian_addresses",
             patterns=[
                 Pattern("full_address", FULL_ADDRESS_PATTERN, 0.85),
+                Pattern("us_address", US_ADDRESS_PATTERN, 0.85),
+                Pattern("us_state_address", US_STATE_ADDRESS_PATTERN, 0.85),
                 Pattern("postal_city", POSTAL_CITY_PATTERN, 0.6),
             ],
             global_regex_flags=0,

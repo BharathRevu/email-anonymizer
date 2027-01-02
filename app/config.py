@@ -75,15 +75,18 @@ COMPANY_SUFFIXES: tuple[str, ...] = (
     "NV",
     "N.V.",
     "SA",
+    "SA/NV",
     "SRL",
     "SPRL",
     "VZW",
     "ASBL",
     "Ltd",
+    "Ltd.",
     "LLC",
     "Inc",
     "GmbH",
     "AG",
+    "Corporation",
 )
 
 COUNTRY_NAMES: tuple[str, ...] = (
@@ -126,6 +129,11 @@ NER_IGNORE_TERMS: frozenset[str] = frozenset({
     "Hello", "hello", "HELLO",
     "Regards", "regards", "REGARDS",
     "Timestamp", "timestamp", "TIMESTAMP",
+    "PII", "pii",
+    "IBAN", "iban",
+    "GDPR", "gdpr",
+    "DPO", "dpo",
+    "PDF", "pdf",
 })
 
 SPAN_TRIM_TERMS: frozenset[str] = frozenset({
@@ -176,3 +184,4 @@ NAME_PARTICLES: frozenset[str] = frozenset({
 
 CONFIG_VERSION: str = "1.0.19"
 NER_SCORE: float = 0.6
+NER_RECOGNIZER_NAME: str = "spacy_en_core_web_sm"

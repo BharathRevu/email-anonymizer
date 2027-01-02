@@ -208,3 +208,7 @@ Avocat
 Huissier de justice
 Comptable
 Gestionnaire des ressources humaines
+CEO
+Owner
+Senior Analyst
+Solution Architect
