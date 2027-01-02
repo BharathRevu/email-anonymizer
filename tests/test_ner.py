@@ -62,6 +62,43 @@ def test_detects_ner_entity_at_exact_span(
     )
 
 
+@pytest.mark.parametrize(
+    "label",
+    [
+        "Email",
+        "Phone",
+        "Address",
+        "Website",
+        "SSN",
+        "Invoice",
+        "Subject",
+        "From",
+        "To",
+        "Date",
+        "Tel",
+        "Mobile",
+        "Adres",
+        "Telefoon",
+        "Adresse",
+        "Téléphone",
+        "Courriel",
+        "Onderwerp",
+        "Objet",
+    ],
+)
+def test_field_labels_at_line_start_are_not_ner_entities(label: str) -> None:
+    text = f"{label}: Example value"
+
+    entities = detect_ner_entities(text)
+
+    assert not any(
+        entity.entity_type in {"PERSON", "ORG", "LOCATION"}
+        and entity.start == 0
+        and entity.end <= len(label)
+        for entity in entities
+    )
+
+
 def test_ner_recognizer_uses_fixed_score_and_ignores_other_labels() -> None:
     results = NER_RECOGNIZER.analyze(
         "Google opened in London in 2024.",

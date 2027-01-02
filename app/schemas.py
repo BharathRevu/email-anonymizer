@@ -1,6 +1,6 @@
 """Define request, response, and entity data models."""
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class AnonymizeOptions(BaseModel):
@@ -13,7 +13,7 @@ class AnonymizeOptions(BaseModel):
 class AnonymizeRequest(BaseModel):
     """Represent a request to anonymize email content."""
 
-    text: str = Field(min_length=1)
+    text: str
     subject: str | None = None
     sender: str | None = None
     timestamp: str | None = None

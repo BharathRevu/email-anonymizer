@@ -11,30 +11,43 @@ from app.schemas import Entity
 
 LETTER = r"[^\W\d_]"
 CAPITALIZED_WORD = rf"[A-ZÀ-ÖØ-Þ]{LETTER}*(?:[-'’]{LETTER}+)*"
+WORD_SEPARATOR = r"[ -]"
 STREET_SUFFIX = (
     r"straat|laan|lei|weg|plein|steenweg|dreef|avenue|rue|boulevard|street|road|square"
 )
 STREET_CONNECTOR = r"de|la|le|van|der|den|du|des|del|da|di"
 STREET_NAME = (
-    rf"{CAPITALIZED_WORD}(?:\s+(?:{STREET_CONNECTOR}|{CAPITALIZED_WORD}|"
-    rf"(?i:{STREET_SUFFIX})))*"
+    rf"{CAPITALIZED_WORD}(?:{WORD_SEPARATOR}(?:{STREET_CONNECTOR}|"
+    rf"{CAPITALIZED_WORD}|(?i:{STREET_SUFFIX})))*"
 )
 HOUSE_NUMBER = rf"\d+{LETTER}?(?:/\d+)?"
-CITY_CONNECTOR = r"de|la|le|van|der|den|du|des|del|da|di"
+CITY_CONNECTOR = rf"(?i:{STREET_CONNECTOR})"
 CITY_NAME = (
-    rf"{CAPITALIZED_WORD}(?:\s+(?:{CITY_CONNECTOR}\s+)?{CAPITALIZED_WORD})*"
+    rf"(?:{CAPITALIZED_WORD}{WORD_SEPARATOR}{CAPITALIZED_WORD}"
+    rf"{WORD_SEPARATOR}{CAPITALIZED_WORD}|"
+    rf"{CAPITALIZED_WORD}{WORD_SEPARATOR}{CITY_CONNECTOR}"
+    rf"{WORD_SEPARATOR}{CAPITALIZED_WORD}|"
+    rf"{CAPITALIZED_WORD}{WORD_SEPARATOR}{CAPITALIZED_WORD}|"
+    rf"{CAPITALIZED_WORD})"
 )
+CITY_END = r"(?![ -][A-ZÀ-ÖØ-Þ])"
+POSTAL_CODE = r"\d{4}"
 COUNTRY_PATTERN = "|".join(re.escape(country) for country in COUNTRY_NAMES)
+CURRENCY_WORD = r"euro|eur|dollars?|usd|pounds?|gbp|francs?|chf|yen|jpy"
 
 # A full street address contains the street, house number, Belgian postal code,
 # and city, with a country name optionally following the city.
 FULL_ADDRESS_PATTERN = (
-    rf"(?<!\w){STREET_NAME}\s+{HOUSE_NUMBER}\s*,\s*\d{{4}}\s+"
-    rf"{CITY_NAME}(?:\s*,\s*(?i:{COUNTRY_PATTERN}))?(?!\w)"
+    rf"(?<!\w){STREET_NAME} {HOUSE_NUMBER},[ ]?{POSTAL_CODE} "
+    rf"(?!(?i:{CURRENCY_WORD})(?!\w)){CITY_NAME}{CITY_END}"
+    rf"(?:,[ ]?(?i:{COUNTRY_PATTERN}))?(?!\w)"
 )
 
 # The shorter pattern catches Belgian postal code and city pairs without a street.
-POSTAL_CITY_PATTERN = rf"(?<!\w)\d{{4}}\s+{CITY_NAME}(?!\w)"
+POSTAL_CITY_PATTERN = (
+    rf"(?<!\w){POSTAL_CODE} (?!(?i:{CURRENCY_WORD})(?!\w))"
+    rf"{CITY_NAME}{CITY_END}(?!\w)"
+)
 
 
 class BelgianAddressRecognizer(PatternRecognizer):

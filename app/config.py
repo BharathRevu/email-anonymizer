@@ -20,6 +20,7 @@ PLACEHOLDER_PREFIXES: dict[str, str] = {
     "PERSON": "PERSON",
     "ORG": "ORG",
     "JOB": "JOB",
+    "EMAIL": "EMAIL",
     "EMAIL_ADDRESS": "EMAIL",
     "LOCATION": "LOCATION",
     "AMOUNT": "AMOUNT",
@@ -78,5 +79,27 @@ COUNTRY_NAMES: tuple[str, ...] = (
     "United Kingdom",
 )
 
-CONFIG_VERSION: str = "1.0.9"
+NER_IGNORE_TERMS: frozenset[str] = frozenset({
+    "Email", "email", "EMAIL",
+    "Phone", "phone", "PHONE",
+    "Address", "address", "ADDRESS",
+    "Website", "website", "WEBSITE",
+    "SSN", "ssn", "Ssn",
+    "Invoice", "invoice", "INVOICE",
+    "Subject", "subject", "SUBJECT",
+    "From", "from", "FROM",
+    "To", "to", "TO",
+    "Date", "date", "DATE",
+    "Tel", "tel", "TEL",
+    "Mobile", "mobile", "MOBILE",
+    "Adres", "adres", "ADRES",
+    "Telefoon", "telefoon", "TELEFOON",
+    "Adresse", "adresse", "ADRESSE",
+    "Téléphone", "téléphone", "TÉLÉPHONE",
+    "Courriel", "courriel", "COURRIEL",
+    "Onderwerp", "onderwerp", "ONDERWERP",
+    "Objet", "objet", "OBJET",
+})
+
+CONFIG_VERSION: str = "1.0.13"
 NER_SCORE: float = 0.6

@@ -14,3 +14,5 @@ To download the model separately for the installed spaCy version, run
   JOB detection over ORG when their spans overlap.
 - A capitalized currency word after a four-digit number, such as `2000 Euro`,
   can currently be mistaken for a postal code and city.
+- A single-word name immediately followed by a colon may be treated as a field
+  label and missed, which can affect chat-style text.

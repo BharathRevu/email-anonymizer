@@ -10,6 +10,7 @@ from app.detectors.address import ADDRESS_RECOGNIZER
 from app.detectors.base import Detection
 from app.detectors.gazetteer import JOB_RECOGNIZER, UNIVERSITY_RECOGNIZER
 from app.detectors.ner import NER_RECOGNIZER, _load_nlp
+from app.detectors.org_context import ORG_CONTEXT_RECOGNIZER
 from app.detectors.phone import PHONE_RECOGNIZER
 from app.detectors.structured import (
     AMOUNT_RECOGNIZER,
@@ -35,6 +36,7 @@ _RECOGNIZERS = (
     AMOUNT_RECOGNIZER,
     JOB_RECOGNIZER,
     UNIVERSITY_RECOGNIZER,
+    ORG_CONTEXT_RECOGNIZER,
     NER_RECOGNIZER,
     ADDRESS_RECOGNIZER,
 )

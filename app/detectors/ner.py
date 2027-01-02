@@ -8,7 +8,7 @@ from presidio_analyzer import EntityRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpArtifacts
 from spacy.language import Language
 
-from app.config import NER_SCORE
+from app.config import NER_IGNORE_TERMS, NER_SCORE
 from app.schemas import Entity
 
 
@@ -21,6 +21,7 @@ _LABEL_MAPPING = {
     "FAC": "LOCATION",
 }
 _DISABLED_COMPONENTS = ["tagger", "parser", "attribute_ruler", "lemmatizer"]
+_NORMALIZED_IGNORE_TERMS = frozenset(term.casefold() for term in NER_IGNORE_TERMS)
 
 
 @lru_cache(maxsize=1)
@@ -60,6 +61,13 @@ class SpacyEntityRecognizer(EntityRecognizer):
                 continue
             start, end = _trim_span(text, span.start_char, span.end_char)
             if start < end:
+                value = text[start:end]
+                # A single word immediately before a colon is a field label, not an entity.
+                if (
+                    value.casefold() in _NORMALIZED_IGNORE_TERMS
+                    or (len(value.split()) == 1 and text[end : end + 1] == ":")
+                ):
+                    continue
                 results.append(RecognizerResult(label, start, end, NER_SCORE))
         return results
 

@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.pipeline import anonymize
+from app.schemas import AnonymizeRequest
 
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -30,4 +31,5 @@ def test_pipeline_matches_provided_email(input_path: Path, expected_path: Path) 
     input_text = input_path.read_text(encoding="utf-8")
     expected_text = expected_path.read_text(encoding="utf-8")
 
-    assert anonymize(input_text) == expected_text
+    response = anonymize(AnonymizeRequest(text=input_text))
+    assert response.anonymized_text == expected_text

@@ -61,7 +61,7 @@ The service favors recall over precision. A missed personal value is a privacy i
 ## 7. Placeholders and consistency
 Each detected value is replaced by its label and a number, such as PERSON_1. Numbers start at 1 for each type and increase in order of first appearance in the email.
 
-Within one email, the same value always receives the same placeholder. Values are compared after normalization, meaning lowercase and collapsed whitespace, so John and john map to the same placeholder. Linking a first name to a later full name is optional and documented as a limitation if not done.
+Within one request, the same value always receives the same placeholder across the body and metadata. Values are compared after lowercasing, collapsing whitespace and removing leading or trailing punctuation, so repeated spellings map to the same placeholder. Numbering starts at 1 per placeholder label in order of first appearance. Linking a first name to a later full name is optional and documented as a limitation if not done.
 
 Cross-email consistency is optional and off by default. When enabled, the placeholder is built from a keyed hash of the normalized value, using a secret from an environment variable, for example PERSON_a3f9c2. The service refuses to start in this mode if the secret is missing. Risks are documented: values with little variety, such as phone numbers, can be guessed if the key leaks, so production needs a key vault, access control and key rotation. Pseudonymized data remains personal data under GDPR, which is why per-email numbering without any stored mapping is the default.
 
@@ -124,4 +124,4 @@ SSN: SSN_1
 Points this example tests: the person name inside the email address must not leak, the full address is one location, Harvard University is a university and not an organization, the amount uses a European separator and a currency symbol, the timestamp has fractional seconds, the IBAN contains spaces, and the national number uses dots and a dash.
 
 ## 16. Known limitations (to state openly)
-English only, job titles limited to the data file, addresses partly pattern-based, no attachments or HTML, first name to full name linking not guaranteed, and re-identification through context (such as a rare job in a small town) is reduced but not eliminated.
+English only, job titles limited to the data file, addresses partly pattern-based, no attachments or HTML, first name to full name linking not guaranteed, and re-identification through context (such as a rare job in a small town) is reduced but not eliminated. A single-word name immediately followed by a colon may be treated as a field label and missed; this is more likely in chat-style text than in email.
