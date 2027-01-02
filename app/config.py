@@ -67,4 +67,4 @@ ORG_ALLOWLIST: frozenset[str] = frozenset({
     "Aurelius Support Services NV",
 })
 
-CONFIG_VERSION: str = "1.0.0"
+CONFIG_VERSION: str = "1.0.2"

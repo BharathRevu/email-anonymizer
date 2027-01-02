@@ -5,3 +5,77 @@ MIT
 University of Oxford
 ETH Zurich
 Oxford University
+University of Antwerp
+Ghent University
+Vrije Universiteit Brussel
+Free University of Brussels
+University of Liege
+Hasselt University
+University of Namur
+UCLouvain
+Catholic University of Louvain
+University of Mons
+University of Cambridge
+Imperial College London
+University College London
+London School of Economics and Political Science
+University of Edinburgh
+University of Manchester
+King's College London
+University of Glasgow
+University of Amsterdam
+Delft University of Technology
+Leiden University
+Utrecht University
+Erasmus University Rotterdam
+University of Copenhagen
+University of Oslo
+Stockholm University
+University of Helsinki
+Sorbonne University
+Technical University of Munich
+Heidelberg University
+University of Zurich
+University of Geneva
+University of Barcelona
+Complutense University of Madrid
+University of Bologna
+Sapienza University of Rome
+University of Tokyo
+Kyoto University
+National University of Singapore
+University of Melbourne
+University of Sydney
+University of Toronto
+University of British Columbia
+McGill University
+Stanford University
+Yale University
+Princeton University
+Columbia University
+University of Chicago
+Cornell University
+University of Pennsylvania
+Johns Hopkins University
+Carnegie Mellon University
+New York University
+Northwestern University
+Duke University
+University of Washington
+University of California, Berkeley
+University of California, Los Angeles
+University of California, San Diego
+University of Texas at Austin
+University of Michigan
+University of Illinois Urbana-Champaign
+University of Cape Town
+UGent
+Universiteit Antwerpen
+VUB
+ULB
+Universiteit Hasselt
+TU Delft
+Thomas More
+Odisee
+Karel de Grote Hogeschool
+Erasmushogeschool Brussel

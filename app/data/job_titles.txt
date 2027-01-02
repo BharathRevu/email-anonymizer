@@ -1,12 +1,150 @@
+Software Engineer
+Junior Software Engineer
+Senior Software Engineer
+Staff Software Engineer
+Principal Software Engineer
 Data Scientist
-Nurse
-Operations Manager
-Medical Affairs Lead
-Senior Analyst
-Supply Chain Lead
-Senior Counsel
-HR Manager
-Product Owner
-Solution Architect
-Owner
+Junior Data Scientist
+Senior Data Scientist
+Data Analyst
+Senior Data Analyst
+Business Intelligence Analyst
+Machine Learning Engineer
+Artificial Intelligence Engineer
+DevOps Engineer
+Cloud Architect
+Solutions Architect
+Systems Administrator
+Network Engineer
+Cybersecurity Analyst
 Security Engineer
+Database Administrator
+Front-End Developer
+Back-End Developer
+Full-Stack Developer
+Quality Assurance Engineer
+IT Support Specialist
+Help Desk Technician
+User Experience Designer
+Technical Writer
+IT Project Manager
+Nurse
+Registered Nurse
+Nurse Practitioner
+Clinical Nurse Specialist
+Physician
+General Practitioner
+Surgeon
+Pediatrician
+Pharmacist
+Physical Therapist
+Occupational Therapist
+Medical Laboratory Technician
+Radiologic Technologist
+Dentist
+Dental Hygienist
+Psychologist
+Psychiatrist
+Social Worker
+Healthcare Administrator
+Paramedic
+Midwife
+Dietitian
+Speech-Language Pathologist
+Medical Affairs Lead
+Accountant
+Junior Accountant
+Senior Accountant
+Bookkeeper
+Financial Analyst
+Senior Financial Analyst
+Financial Controller
+Internal Auditor
+Tax Accountant
+Payroll Specialist
+Investment Analyst
+Financial Advisor
+Credit Analyst
+Risk Analyst
+Budget Analyst
+Treasury Analyst
+Insurance Underwriter
+Operations Manager
+Logistics Coordinator
+Supply Chain Manager
+Supply Chain Lead
+Warehouse Manager
+Fleet Manager
+Transportation Planner
+Procurement Specialist
+Inventory Analyst
+Shipping Coordinator
+Logistics Analyst
+Distribution Manager
+Freight Broker
+Warehouse Associate
+Production Planner
+Customer Support Agent
+Customer Service Representative
+Customer Success Manager
+Technical Support Engineer
+Support Specialist
+Call Center Representative
+Client Relations Manager
+Customer Experience Specialist
+Customer Care Coordinator
+Service Desk Analyst
+Customer Support Supervisor
+Claims Representative
+Project Manager
+Junior Project Manager
+Senior Project Manager
+Program Manager
+Product Manager
+Product Owner
+Operations Director
+General Manager
+Human Resources Manager
+HR Manager
+Office Manager
+Business Development Manager
+Sales Manager
+Marketing Manager
+Department Manager
+Executive Director
+Team Supervisor
+Attorney
+Corporate Counsel
+Senior Counsel
+Paralegal
+Legal Secretary
+Legal Assistant
+Compliance Analyst
+Compliance Manager
+Contract Manager
+Legal Operations Manager
+Teacher
+Elementary School Teacher
+High School Teacher
+Professor
+Lecturer
+School Principal
+Teaching Assistant
+Academic Advisor
+School Counselor
+Special Education Teacher
+Instructional Designer
+Librarian
+Police Officer
+Firefighter
+Public Health Officer
+Policy Analyst
+Government Program Manager
+City Planner
+Public Administrator
+Emergency Management Coordinator
+Diplomat
+Social Services Coordinator
+Public Safety Dispatcher
+City Clerk
+Civil Servant
