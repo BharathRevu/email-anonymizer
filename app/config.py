@@ -67,4 +67,16 @@ ORG_ALLOWLIST: frozenset[str] = frozenset({
     "Aurelius Support Services NV",
 })
 
-CONFIG_VERSION: str = "1.0.2"
+COUNTRY_NAMES: tuple[str, ...] = (
+    "Belgium",
+    "Belgique",
+    "België",
+    "Netherlands",
+    "France",
+    "Germany",
+    "Luxembourg",
+    "United Kingdom",
+)
+
+CONFIG_VERSION: str = "1.0.4"
+NER_SCORE: float = 0.6

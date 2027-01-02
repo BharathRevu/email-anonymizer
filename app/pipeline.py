@@ -2,6 +2,7 @@
 
 import re
 
+from app.detectors.address import detect_address_entities
 from app.detectors.gazetteer import detect_gazetteer_entities
 from app.detectors.ner import detect_ner_entities
 from app.detectors.structured import detect_structured_entities
@@ -95,6 +96,7 @@ def anonymize(text: str) -> str:
     body = _strip_headers(text)
     entities = (
         detect_structured_entities(body)
+        + detect_address_entities(body)
         + detect_gazetteer_entities(body)
         + detect_ner_entities(body)
         + _add_context_entities(body)
