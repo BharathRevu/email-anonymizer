@@ -11,3 +11,9 @@ class Detection:
     start: int
     end: int
     score: float
+    recognizer_name: str
+
+    @property
+    def label(self) -> str:
+        """Return the entity label."""
+        return self.entity_type

@@ -32,7 +32,7 @@ PLACEHOLDER_PREFIXES: dict[str, str] = {
 }
 
 TYPE_PRIORITY: tuple[str, ...] = (
-    "EMAIL_ADDRESS",
+    "EMAIL",
     "URL",
     "IBAN",
     "SSN",
@@ -40,13 +40,14 @@ TYPE_PRIORITY: tuple[str, ...] = (
     "DATE_TIME",
     "AMOUNT",
     "UNIVERSITY",
-    "ORG",
     "JOB",
+    "ORG",
     "LOCATION",
     "PERSON",
 )
 
 DEFAULT_SCORE_THRESHOLDS: dict[str, float] = {
+    "EMAIL": 0.5,
     "PERSON": 0.5,
     "ORG": 0.5,
     "JOB": 0.5,
@@ -61,10 +62,9 @@ DEFAULT_SCORE_THRESHOLDS: dict[str, float] = {
     "SSN": 0.5,
 }
 
-ORG_ALLOWLIST: frozenset[str] = frozenset({
-    "Aurelius",
+ALLOWLIST: frozenset[str] = frozenset({
+    "Aurelius Support",
     "Aurelius Support Services",
-    "Aurelius Support Services NV",
 })
 
 COUNTRY_NAMES: tuple[str, ...] = (
@@ -78,5 +78,5 @@ COUNTRY_NAMES: tuple[str, ...] = (
     "United Kingdom",
 )
 
-CONFIG_VERSION: str = "1.0.4"
+CONFIG_VERSION: str = "1.0.9"
 NER_SCORE: float = 0.6

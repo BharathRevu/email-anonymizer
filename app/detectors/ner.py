@@ -5,6 +5,7 @@ import unicodedata
 
 import spacy
 from presidio_analyzer import EntityRecognizer, RecognizerResult
+from presidio_analyzer.nlp_engine import NlpArtifacts
 from spacy.language import Language
 
 from app.config import NER_SCORE
@@ -14,6 +15,7 @@ from app.schemas import Entity
 _LABEL_MAPPING = {
     "PERSON": "PERSON",
     "ORG": "ORG",
+    "LOCATION": "LOCATION",
     "GPE": "LOCATION",
     "LOC": "LOCATION",
     "FAC": "LOCATION",
@@ -42,12 +44,17 @@ class SpacyEntityRecognizer(EntityRecognizer):
         self,
         text: str,
         entities: list[str],
-        nlp_artifacts: object | None = None,
+        nlp_artifacts: NlpArtifacts | None = None,
     ) -> list[RecognizerResult]:
         """Return mapped spaCy entities with trimmed original-text offsets."""
         requested_entities = set(entities)
         results: list[RecognizerResult] = []
-        for span in _load_nlp()(text).ents:
+        spans = (
+            nlp_artifacts.entities
+            if nlp_artifacts is not None
+            else _load_nlp()(text).ents
+        )
+        for span in spans:
             label = _LABEL_MAPPING.get(span.label_)
             if label is None or label not in requested_entities:
                 continue

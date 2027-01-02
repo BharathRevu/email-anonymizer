@@ -46,15 +46,15 @@ Job titles and universities have no good ready-made model, so they are detected 
 Presidio provides the recognizer framework and the analysis step only. Replacement is implemented in our own code so we control numbering, consistency and positions.
 
 ### Customer-name allowlist
-Maintain an explicit allowlist of the customer's own organization names and approved aliases, including Aurelius Support Services. Exact, case-insensitive matches from this list are not anonymized as ORG. The allowlist applies only to the customer's names, not to individuals or third parties.
+Maintain an explicit allowlist of the customer's own organization names and approved aliases, including Aurelius Support and Aurelius Support Services. After overlap resolution, remove any detection whose source span exactly matches an allowlist entry after lowercasing and collapsing whitespace. This applies regardless of the detected label, since entity labels may be unreliable; longer names such as Aurelius Support Services NV are not removed unless listed as exact entries.
 
 ## 6. Overlaps, conflicts and the error trade-off
-Different detectors can mark overlapping text or give different labels to the same text. A single deterministic function resolves all of this, in this order:
+Different detectors can mark overlapping text or give different labels to the same text. A single deterministic function sorts detections by span length (longest first), type priority, confidence score (highest first), then alphabetically by label. It keeps a detection only if it does not overlap one already kept.
 
 1. A longer span wins over a shorter span it contains. For example, an email address wins over the person name inside it, so no part of the address leaks.
-2. If spans are equal or partially overlapping, the type with higher priority wins. The priority list, from highest, is: EMAIL_ADDRESS, URL, IBAN, SSN, PHONE_NUMBER, DATE_TIME, AMOUNT, UNIVERSITY, ORG, JOB, LOCATION, PERSON. Example: Harvard University is labeled UNIVERSITY, not ORG.
-3. If priorities are equal, the higher confidence score wins.
-4. If still tied, the alphabetically first label wins, so the result never depends on input order.
+2. When spans overlap partially, the longer span wins too, then priority, then score, then alphabetical label.
+3. The priority list, from highest, is: EMAIL, URL, IBAN, SSN, PHONE_NUMBER, DATE_TIME, AMOUNT, UNIVERSITY, JOB, ORG, LOCATION, PERSON. For example, Harvard University is labeled UNIVERSITY, not ORG.
+4. If still tied, start, end, original value, and replacement decide the result, so it never depends on input order.
 
 The service favors recall over precision. A missed personal value is a privacy incident, while an unnecessary replacement only costs a little readability. Thresholds are configurable per entity type, and the default thresholds are set low.
 

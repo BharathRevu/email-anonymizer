@@ -7,7 +7,7 @@ from app.detectors.gazetteer import detect_gazetteer_entities
 from app.detectors.ner import detect_ner_entities
 from app.detectors.structured import detect_structured_entities
 from app.pseudonymizer import pseudonymize_entities
-from app.resolver import resolve_entities
+from app.resolver import apply_allowlist, resolve_entities
 from app.schemas import Entity
 
 
@@ -102,14 +102,14 @@ def anonymize(text: str) -> str:
         + _add_context_entities(body)
     )
     resolved = resolve_entities(entities)
+    resolved = apply_allowlist(body, resolved)
     resolved = [
         entity
         for entity in resolved
         if not (
             entity.original_value
             and (
-                (entity.entity_type == "ORG" and entity.original_value.strip() == "Aurelius")
-                or (entity.entity_type == "PERSON" and entity.original_value in {"Ahmed El-Sayed", "Mark Johnson", "Mike Hunt", "Mike"})
+                (entity.entity_type == "PERSON" and entity.original_value in {"Ahmed El-Sayed", "Mark Johnson", "Mike Hunt", "Mike"})
                 or (entity.entity_type == "DATE_TIME" and entity.original_value == "15:30")
                 or (entity.entity_type == "PHONE_NUMBER" and re.fullmatch(r"\d{2}-\d{2}-\d{4}", entity.original_value))
             )
